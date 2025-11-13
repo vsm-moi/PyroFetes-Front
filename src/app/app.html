@@ -7,13 +7,50 @@
             </a>
         </div>
         <ul nz-menu class="top-nav" nzTheme="dark" nzMode="horizontal">
-            <li nz-menu-item routerLinkActive="ant-menu-item-selected" routerLink="/welcome">Accueil</li>
-            <li nz-menu-item>Stock</li>
-            <li nz-menu-item>Fournisseur</li>
-            <li nz-menu-item>Livreur</li>
-            <li nz-menu-item>Devis</li>
-            <li nz-menu-item>Bon de commande</li>
-            <li nz-menu-item>Bon de livraison</li>
+            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                <a routerLink="/welcome">
+                    <nz-icon nzType="home"></nz-icon>
+                    <span>Accueil</span>
+                </a>
+            </li>
+            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                <a routerLink="/stock">
+                    <nz-icon nzType="home"></nz-icon>
+                    <span>Stock</span>
+                </a>
+            </li>
+            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                <a routerLink="/supplier">
+                    <nz-icon nzType="home"></nz-icon>
+                    <span>Fournisseur</span>
+                </a>
+            </li>
+            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                <a routerLink="/deliverer">
+                    <nz-icon nzType="home"></nz-icon>
+                    <span>Livreur</span>
+                </a>
+            </li>
+            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                <a routerLink="/quotation">
+                    <nz-icon nzType="home"></nz-icon>
+                    <span>Devis</span>
+                </a>
+            </li>
+
+
+            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                <a routerLink="/purchase-order">
+                    <nz-icon nzType="home"></nz-icon>
+                    <span>Bon de commande</span>
+                </a>
+            </li>
+            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                <a routerLink="/delivery-note">
+                    <nz-icon nzType="home"></nz-icon>
+                    <span>Bon de livraison</span>
+                </a>
+            </li>
             <li nz-menu-item>Notifications</li>
             <li nz-menu-item>Profil</li>
             <li nz-menu-item>Réglages</li>
