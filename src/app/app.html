@@ -5,11 +5,11 @@
             <div class="logo">
                 <a routerLink="/welcome">
                     <img
-                            src="https://www.pyro-fetes.com/wp-content/themes/pcptheme/img/logo-pyro-fetes-OR-top.png"
-                            alt="logo"
-                            style="width: 100px; height: auto"
+                        src="https://www.pyro-fetes.com/wp-content/themes/pcptheme/img/logo-pyro-fetes-OR-top.png"
+                        alt="logo"
+                        style="width: 100px; height: auto"
                     />
-                    <h1>PYRO FÊTES</h1>
+                    <h1 class="text-amber-300">PYRO FÊTES</h1>
                 </a>
             </div>
 
@@ -70,14 +70,16 @@
             <!-- ICONES À DROITE -->
             <div class="right-icons">
                 <app-modal-nav nameIcon="bell" name="Notification"></app-modal-nav>
-                <app-modal-nav nameIcon="user" name="Profil"></app-modal-nav>
+                <app-modal-nav nameIcon="user" name="Profil">
+                    <app-profil></app-profil>
+                </app-modal-nav>
                 <app-modal-nav nameIcon="setting" name="Paramètres"></app-modal-nav>
             </div>
         </div>
     </nz-header>
 
     <nz-content>
-        <div class="inner-content">
+        <div class="inner-content overflow-auto">
             <router-outlet></router-outlet>
         </div>
     </nz-content>

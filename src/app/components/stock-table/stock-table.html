@@ -1,13 +1,13 @@
-<nz-table #basicTable [nzData]="listOfData">
+<nz-table #basicTable [nzData]="listOfData" class="mr-7">
     <thead>
     <tr>
         <th>Nom</th>
-        <th>Duration</th>
-        <th>Caliber</th>
-        <th>quantity</th>
-        <th>Weight</th>
         <th>Nec</th>
-        <th>MinimalQuantity</th>
+        <th>Calibre</th>
+        <th>Poid</th>
+        <th>Durée</th>
+        <th>Quantité</th>
+        <th>Limite</th>
         <th>Action</th>
     </tr>
     </thead>
@@ -15,19 +15,19 @@
         @for (data of basicTable.data; track data) {
             <tr>
                 <td>{{data.name}}</td>
-                <td>{{data.duration}}</td>
-                <td>{{data.caliber}}</td>
-                <td>{{data.quantity}}</td>
-                <td>{{data.weight}}</td>
                 <td>{{data.nec}}</td>
+                <td>{{data.caliber}}</td>
+                <td>{{data.weight}}</td>
+                <td>{{data.duration}}</td>
+                <td>{{data.quantity}}</td>
                 <td>{{data.minimalQuantity}}</td>
                 <td>
                     <div style="display: flex; gap: 10px;">
-                        <app-modal-nav nameIcon="edit" name="Modification de la quantité minimale">
+                        <app-modal-nav nameIcon="edit" name="Modification de la quantité minimale" class="cursor-pointer">
                             <app-stock-form></app-stock-form>
                         </app-modal-nav>
                         <div>
-                            <nz-icon nzType="delete" nzTheme="outline"/>
+                            <nz-icon nzType="delete" nzTheme="outline" class="cursor-pointer text-red-700"/>
                         </div>
                     </div>
                 </td>
