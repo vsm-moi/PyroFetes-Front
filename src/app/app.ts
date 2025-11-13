@@ -3,7 +3,7 @@ import {RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
 import {NzIconDirective} from "ng-zorro-antd/icon";
-import {ModalNav} from "./components/modalNav/modalNav";
+import {ModalNav} from "./components/modal-nav/modal-nav";
 
 @Component({
   selector: 'app-root',

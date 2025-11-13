@@ -4,10 +4,10 @@ import { NzModalModule } from 'ng-zorro-antd/modal';
 import {NzIconDirective} from "ng-zorro-antd/icon";
 
 @Component({
-    selector: 'app-modalNav',
+    selector: 'app-modal-nav',
     imports: [NzButtonModule, NzModalModule, NzIconDirective],
-    templateUrl: 'modalNav.html',
-    styleUrls: ['./modalNav.css'],
+    templateUrl: 'modal-nav.html',
+    styleUrls: ['./modal-nav.css'],
 })
 export class ModalNav {
     @Input() nameIcon: string = '';

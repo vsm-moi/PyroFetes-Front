@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {ModalNav} from "../../components/modalNav/modalNav";
+import {ModalNav} from "../../components/modal-nav/modal-nav";
 import {NzIconDirective} from "ng-zorro-antd/icon";
 
 @Component({
