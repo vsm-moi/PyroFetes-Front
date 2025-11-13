@@ -23,7 +23,9 @@
                 <td>{{data.minimalQuantity}}</td>
                 <td>
                     <div style="display: flex; gap: 10px;">
-                        <app-modalNav nameIcon="edit" name="Modifier"></app-modalNav>
+                        <app-modalNav nameIcon="edit" name="Modification de la quantité minimale">
+                            <app-stock-form></app-stock-form>
+                        </app-modalNav>
                         <div>
                             <nz-icon nzType="delete" nzTheme="outline"/>
                         </div>

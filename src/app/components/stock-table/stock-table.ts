@@ -1,15 +1,17 @@
 import { Component } from '@angular/core';
 import {StockInfo} from "../../interfaces/stock.interface";
 import {NzTableComponent} from "ng-zorro-antd/table";
-import {ModalNav} from "../../components/modalNav/modalNav";
+import {ModalNav} from "../modalNav/modalNav";
 import {NzIconDirective} from "ng-zorro-antd/icon";
+import {StockForm} from "../stock-form/stock-form";
 
 @Component({
   selector: 'app-stock-table',
     imports: [
         NzTableComponent,
         ModalNav,
-        NzIconDirective
+        NzIconDirective,
+        StockForm
     ],
   templateUrl: './stock-table.html',
   styleUrl: './stock-table.css',
