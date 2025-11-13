@@ -8,6 +8,7 @@
         <th>Weight</th>
         <th>Nec</th>
         <th>MinimalQuantity</th>
+        <th>Action</th>
     </tr>
     </thead>
     <tbody>
@@ -21,8 +22,12 @@
                 <td>{{data.nec}}</td>
                 <td>{{data.minimalQuantity}}</td>
                 <td>
-                    modifier
-                    <button nz-button nzType="primary" (click)="delete()" class="bg-red-600 border-red-600">Supprimer</button>
+                    <div style="display: flex; gap: 10px;">
+                        <app-modalNav nameIcon="edit" name="Modifier"></app-modalNav>
+                        <div>
+                            <nz-icon nzType="delete" nzTheme="outline"/>
+                        </div>
+                    </div>
                 </td>
             </tr>
         }
