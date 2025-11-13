@@ -4,10 +4,7 @@ import {NzIconDirective} from "ng-zorro-antd/icon";
 
 @Component({
   selector: 'app-welcome',
-    imports: [
-        ModalNav,
-        NzIconDirective
-    ],
+    imports: [],
   templateUrl: './welcome.html',
   styleUrl: './welcome.css'
 })
