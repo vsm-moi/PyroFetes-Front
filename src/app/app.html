@@ -1,73 +1,81 @@
 <nz-layout class="app-layout">
     <nz-header>
-        <div class="logo">
-            <a routerLink="/welcome">
-                <img src="https://www.pyro-fetes.com/wp-content/themes/pcptheme/img/logo-pyro-fetes-OR-top.png" alt="logo" style="width: 100px; height: auto">
-                <h1>PYRO FÊTES</h1>
-            </a>
+        <div class="header-container">
+            <!-- LOGO -->
+            <div class="logo">
+                <a routerLink="/welcome">
+                    <img
+                            src="https://www.pyro-fetes.com/wp-content/themes/pcptheme/img/logo-pyro-fetes-OR-top.png"
+                            alt="logo"
+                            style="width: 100px; height: auto"
+                    />
+                    <h1>PYRO FÊTES</h1>
+                </a>
+            </div>
+
+            <!-- MENU PRINCIPAL -->
+            <ul nz-menu class="top-nav" nzTheme="dark" nzMode="horizontal">
+                <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                    <a routerLink="/stock">
+                        <nz-icon nzType="stock"></nz-icon>
+                        <span>Stock</span>
+                    </a>
+                </li>
+                <li nz-submenu nzTitle="Partenaires" nzIcon="team">
+                    <ul>
+                        <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                            <a routerLink="/supplier">
+                                <nz-icon nzType="shop"></nz-icon>
+                                <span>Fournisseurs</span>
+                            </a>
+                        </li>
+                        <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                            <a routerLink="/deliverer">
+                                <nz-icon nzType="car"></nz-icon>
+                                <span>Livreurs</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li nz-submenu nzTitle="Recettes" nzIcon="euro-circle">
+                    <ul>
+                        <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                            <a routerLink="/quotation">
+                                <nz-icon nzType="file"></nz-icon>
+                                <span>Devis</span>
+                            </a>
+                        </li>
+                        <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                            <a routerLink="/purchase-order">
+                                <nz-icon nzType="file"></nz-icon>
+                                <span>Bon de commande</span>
+                            </a>
+                        </li>
+                        <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                            <a routerLink="/delivery-note">
+                                <nz-icon nzType="file"></nz-icon>
+                                <span>Bon de livraison</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                <li nz-menu-item routerLinkActive="ant-menu-item-selected">
+                    <a routerLink="/user">
+                        <nz-icon nzType="user"></nz-icon>
+                        <span>Utilisateur</span>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- ICONES À DROITE -->
+            <div class="right-icons">
+                <app-modal-nav nameIcon="bell" name="Notification"></app-modal-nav>
+                <app-modal-nav nameIcon="user" name="Profil"></app-modal-nav>
+                <app-modal-nav nameIcon="setting" name="Paramètres"></app-modal-nav>
+            </div>
         </div>
-        <ul nz-menu class="top-nav" nzTheme="dark" nzMode="horizontal">
-            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                <a routerLink="/stock">
-                    <nz-icon nzType="stock"></nz-icon>
-                    <span>Stock</span>
-                </a>
-            </li>
-            <li nz-submenu nzTitle="Partenaires" nzIcon="team">
-                <ul>
-                    <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                        <a routerLink="/supplier">
-                            <nz-icon nzType="shop"></nz-icon>
-                            <span>Fournisseurs</span>
-                        </a>
-                    </li>
-                    <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                        <a routerLink="/deliverer">
-                            <nz-icon nzType="car"></nz-icon>
-                            <span>Livreurs</span>
-                        </a>
-                    </li>
-                </ul>
-            </li>
-            <li nz-submenu nzTitle="Recettes" nzIcon="euro-circle">
-                <ul>
-                    <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                        <a routerLink="/quotation">
-                            <nz-icon nzType="file"></nz-icon>
-                            <span>Devis</span>
-                        </a>
-                    </li>
-                    <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                        <a routerLink="/purchase-order">
-                            <nz-icon nzType="file"></nz-icon>
-                            <span>Bon de commande</span>
-                        </a>
-                    </li>
-                    <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                        <a routerLink="/delivery-note">
-                            <nz-icon nzType="file"></nz-icon>
-                            <span>Bon de livraison</span>
-                        </a>
-                    </li>
-                </ul>
-            </li>
-            <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                <a routerLink="/user">
-                    <nz-icon nzType="user"></nz-icon>
-                    <span>Utilisateur</span>
-                </a>
-            </li>
-            <li nz-menu-item>
-                <app-modalNav nameIcon="bell" name="Notification"></app-modalNav>
-            </li>
-            <li nz-menu-item>
-                <app-modalNav nameIcon="user" name="Profil"></app-modalNav>
-            </li>
-            <li nz-menu-item>
-                <app-modalNav nameIcon="setting" name="Paramètres"></app-modalNav>
-            </li>
-        </ul>
     </nz-header>
+
     <nz-content>
         <div class="inner-content">
             <router-outlet></router-outlet>
