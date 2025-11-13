@@ -57,9 +57,15 @@
                     <span>Utilisateur</span>
                 </a>
             </li>
-            <li nz-menu-item><nz-icon nzType="bell" nzTheme="outline" /></li>
-            <li nz-menu-item><nz-icon nzType="user" nzTheme="outline" /></li>
-            <li nz-menu-item><nz-icon nzType="setting" nzTheme="outline" /></li>
+            <li nz-menu-item>
+                <app-modalNav nameIcon="bell" name="Notification"></app-modalNav>
+            </li>
+            <li nz-menu-item>
+                <app-modalNav nameIcon="user" name="Profil"></app-modalNav>
+            </li>
+            <li nz-menu-item>
+                <app-modalNav nameIcon="setting" name="Paramètres"></app-modalNav>
+            </li>
         </ul>
     </nz-header>
     <nz-content>
