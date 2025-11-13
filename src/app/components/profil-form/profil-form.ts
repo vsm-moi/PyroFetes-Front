@@ -23,10 +23,10 @@ import {NzInputDirective} from "ng-zorro-antd/input";
 })
 export class ProfilForm {
     profilForm: FormGroup = new FormGroup({
-        newName: new FormControl<string>(null, [Validators.required]),
-        newEmail: new FormControl<string>(null, [Validators.required]),
-        newFonction: new FormControl<string>(null, [Validators.required]),
-        newPassword: new FormControl<string>(null, [Validators.required])
+        name: new FormControl<string>(null, [Validators.required]),
+        email: new FormControl<string>(null, [Validators.required]),
+        fonction: new FormControl<string>(null, [Validators.required]),
+        password: new FormControl<string>(null, [Validators.required])
     })
 
     submitForm() {
