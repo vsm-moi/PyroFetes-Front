@@ -97,7 +97,7 @@ nz-header {
 }
 
 .right-icons app-modal-nav:hover {
-    color: #40a9ff; /* survol bleu clair uniquement pour les icônes */
+    color: #40a9ff;
     transform: scale(1.2);
 }
 
