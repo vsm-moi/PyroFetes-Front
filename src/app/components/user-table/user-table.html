@@ -4,7 +4,7 @@
         <th>Nom</th>
         <th>Email</th>
         <th>Fonction</th>
-        <th>Action</th>
+        <th style="text-align: center;">Action</th>
     </tr>
     </thead>
     <tbody>
@@ -14,7 +14,7 @@
                 <td>{{data.email}}</td>
                 <td>{{data.fonction}}</td>
                 <td>
-                    <div style="display: flex; gap: 10px;">
+                    <div style="justify-content: center; display: flex">
                         <app-modal-nav nameIcon="edit" name="Modification de l'utilisateur" class="cursor-pointer">
                             <app-profil-form></app-profil-form>
                         </app-modal-nav>
