@@ -1,13 +1,13 @@
 <nz-table #basicTable [nzData]="listOfData" class="mr-7">
     <thead>
-    <tr>
+    <tr class="text-center">
         <th>Nom</th>
         <th>Email</th>
         <th>Fonction</th>
-        <th style="text-align: center;">Action</th>
+        <th>Action</th>
     </tr>
     </thead>
-    <tbody>
+    <tbody class="text-center">
         @for (data of basicTable.data; track data) {
             <tr>
                 <td>{{data.name}}</td>

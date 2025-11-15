@@ -25,6 +25,7 @@ import {DelivererForm} from "../deliverer-form/deliverer-form";
   templateUrl: './deliverer-table.html',
   styleUrl: './deliverer-table.css',
 })
+
 export class DelivererTable {
     listOfDeliverers: DelivererInfo[] = [
         {
