@@ -1,9 +1,6 @@
+import {ProductInfo} from "./product.interface";
+
 export interface StockInfo {
-    name: string;
-    nec: string;
-    caliber: string;
-    weight: number;
-    duration: string;
+    product: ProductInfo;
     quantity: number;
-    minimalQuantity: number;
 }

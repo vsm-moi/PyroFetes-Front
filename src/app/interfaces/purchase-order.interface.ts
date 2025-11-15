@@ -4,5 +4,5 @@ import {SupplierInfo} from "./supplier.interface";
 export interface PurchaseOrderInfo {
     purchaseCondition: string;
     productOrder: ProductOrderInfo[];
-    supplier: SupplierInfo[]
+    supplier: SupplierInfo;
 }

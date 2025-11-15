@@ -1,6 +1,7 @@
 export interface ProductInfo {
     reference: string;
     name: string;
+    supplier: number[];
     duration: number;
     caliber: string;
     approvalNumber: string;

@@ -1,5 +1,7 @@
+import {ProductInfo} from "./product.interface";
+
 export interface ProductOrderInfo {
-    product: string;
+    product: ProductInfo;
     quantity: number;
     price: number;
 }

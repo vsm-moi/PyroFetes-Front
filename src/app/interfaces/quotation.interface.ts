@@ -5,5 +5,5 @@ export interface QuotationInfo {
     saleCondition: string;
     message: string;
     productOrder: ProductOrderInfo[];
-    supplier: SupplierInfo[]
+    supplier: SupplierInfo;
 }

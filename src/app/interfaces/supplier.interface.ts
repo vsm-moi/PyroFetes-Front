@@ -8,5 +8,5 @@ export interface SupplierInfo {
     zipCode: string;
     city: string;
     deliveryDelay: number;
-    product: ProductInfo[];
+    products: ProductInfo[];
 }

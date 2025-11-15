@@ -1,6 +1,6 @@
 import {ProductInfo} from "./product.interface";
 
 export interface productDeliveryInfo {
-    product: ProductInfo[];
+    product: ProductInfo;
     quantity: number;
 }
