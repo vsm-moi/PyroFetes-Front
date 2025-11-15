@@ -1,4 +1,4 @@
-<button nz-button nzType="primary" (click)="showModal()">{{name()}}</button>
+<button nz-button [nzType]="type()" (click)="showModal()">{{name()}}</button>
 
 <ng-template #modalContent>
     <ng-content></ng-content>
