@@ -1,5 +1,4 @@
 import {productDeliveryInfo} from "./product-delivery.interface";
-import {DelivererInfo} from "./deliverer.interface";
 
 export interface DeliveryNoteInfo {
     trackingNumber: string;
