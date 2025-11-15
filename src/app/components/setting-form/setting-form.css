@@ -1,0 +1,36 @@
+/* Container de chaque ligne */
+.row {
+    display: flex;
+    align-items: center; /* centre verticalement les images et champs */
+    gap: 24px; /* espace entre preview et champ */
+    margin-bottom: 20px;
+}
+
+/* Colonne gauche : preview */
+.row-left {
+    width: 180px; /* fixe la largeur pour aligner toutes les images */
+    display: flex;
+    justify-content: center;
+}
+
+/* Image de preview */
+.row-left img {
+    max-width: 100%;
+    max-height: 80px;
+    object-fit: contain;
+    border: 1px solid #e6e6e6;
+    border-radius: 6px;
+    background-color: #fafafa;
+    padding: 4px;
+}
+
+/* Colonne droite : input */
+.row-right {
+    flex: 1; /* prend le reste de l'espace */
+}
+
+/* Retire la largeur forcée du nz-form-label et nz-form-control */
+.row-right nz-form-item nz-form-label,
+.row-right nz-form-item nz-form-control {
+    width: auto !important;
+}

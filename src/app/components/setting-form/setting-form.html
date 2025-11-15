@@ -1,0 +1,35 @@
+<form nz-form nzLayout="horizontal" [formGroup]="settingForm" (ngSubmit)="submitForm()">
+
+    <!-- Logo -->
+    <div class="row">
+        <div class="row-left">
+            <img [src]="setting.logo" alt="logo">
+        </div>
+
+        <div class="row-right">
+            <nz-form-item>
+                <nz-form-label nzSpan="9">Logo</nz-form-label>
+                <nz-form-control nzSpan="25">
+                    <input nz-input type="file" formControlName="logo" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+    <!-- Signature -->
+    <div class="row">
+        <div class="row-left">
+            <img [src]="setting.signature" alt="logo">
+        </div>
+
+        <div class="row-right">
+            <nz-form-item>
+                <nz-form-label nzSpan="9">Signature</nz-form-label>
+                <nz-form-control nzSpan="25">
+                    <input nz-input type="file" formControlName="signature" />
+                </nz-form-control>
+            </nz-form-item>
+        </div>
+    </div>
+
+</form>
