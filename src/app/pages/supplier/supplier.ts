@@ -1,8 +1,11 @@
 import { Component } from '@angular/core';
+import {Search} from "../../components/search/search";
 
 @Component({
   selector: 'app-supplier',
-  imports: [],
+    imports: [
+        Search
+    ],
   templateUrl: './supplier.html',
   styleUrl: './supplier.css',
 })
