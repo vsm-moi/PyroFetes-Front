@@ -1,0 +1,42 @@
+<form nz-form nzLayout="horizontal" [formGroup]="QuotationForm" (ngSubmit)="submitForm()">
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9" nzRequired>
+            ID Devis
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="ID Devis" formControlName="quotationId">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Message du devis
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input placeholder="Message du devis" formControlName="quotationMessage">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9" nzRequired>
+            Conditions de vente
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input placeholder="Conditions de vente" formControlName="quotationConditionsSale">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9" nzRequired>
+            Fournisseur
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input placeholder="Fournisseur" formControlName="quotationProvider">
+        </nz-form-control>
+    </nz-form-item>
+</form>
+
