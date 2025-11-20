@@ -1,9 +1,13 @@
 <div class="flex mt-2">
+    <app-modal-button type="primary" name="Ajouter un fournisseur">
+        <app-supplier-form></app-supplier-form>
+    </app-modal-button>
+
     <div class="ml-95 w-150">
-        <app-search></app-search>
+        <app-search class="w-full"></app-search>
     </div>
 </div>
 
 <div class="mt-1">
-    <p>supplier works!</p>
+    <app-supplier-table></app-supplier-table>
 </div>
