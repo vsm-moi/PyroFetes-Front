@@ -9,9 +9,7 @@ import {QuotationTable} from "../../components/quotation-table/quotation-table";
 @Component({
   selector: 'app-quotation',
     imports: [
-        DelivereryNoteTable,
         ModalButton,
-        DelivereryNoteForm,
         Search,
         QuotationForm,
         QuotationTable
