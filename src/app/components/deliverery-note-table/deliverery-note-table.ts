@@ -146,4 +146,12 @@ export class DelivereryNoteTable {
             ],
         },
     ];
+
+    delete() {
+        return
+    }
+
+    export() {
+        return
+    }
 }
