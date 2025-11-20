@@ -1,0 +1,152 @@
+<form nz-form nzLayout="horizontal" [formGroup]="QuotationForm" (ngSubmit)="submitForm()">
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9" nzRequired>
+            Quantité
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
+            <input nz-input type="number" placeholder="Quantité" formControlName="quantity">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            ID Devis
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="ID Devis" formControlName="quotationId">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Message du devis
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input placeholder="Message du devis" formControlName="quotationMessage">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Conditions de vente
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input placeholder="Conditions de vente" formControlName="quotationConditionsSale">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            ID Produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="ID Produit" formControlName="productId">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Référence produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="Référence produit" formControlName="productReferences">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Nom du produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input placeholder="Nom du produit" formControlName="productName">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Durée produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="Durée produit" formControlName="productDuration">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Calibre produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="Calibre produit" formControlName="productCaliber">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Numéro d'approbation
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="Numéro d'approbation" formControlName="productApprovalNumber">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Poids produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="Poids produit" formControlName="productWeight">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            NEC Produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="NEC Produit" formControlName="productNec">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Image produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input placeholder="Image produit" formControlName="productImage">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Lien produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input placeholder="Lien produit" formControlName="productLink">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Quantité minimale
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <input nz-input type="number" placeholder="Quantité minimale" formControlName="productMinimalQuantity">
+        </nz-form-control>
+    </nz-form-item>
+</form>
+
