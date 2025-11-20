@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
 import {NzColDirective} from "ng-zorro-antd/grid";
-import {NzDatePickerComponent} from "ng-zorro-antd/date-picker";
 import {NzFlexDirective} from "ng-zorro-antd/flex";
 import {NzFormControlComponent, NzFormDirective, NzFormItemComponent, NzFormLabelComponent} from "ng-zorro-antd/form";
 import {NzInputDirective} from "ng-zorro-antd/input";
@@ -11,7 +10,6 @@ import {NzInputDirective} from "ng-zorro-antd/input";
     imports: [
         FormsModule,
         NzColDirective,
-        NzDatePickerComponent,
         NzFlexDirective,
         NzFormControlComponent,
         NzFormDirective,
