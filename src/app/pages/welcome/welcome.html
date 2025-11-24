@@ -1,4 +1,11 @@
-<p>
-    faire dashboard ici
-    et faire la verif des livraisons ici aussi
-</p>
+<div class="flex gap-17 ml-20">
+    <app-info-card color="#f59e0b" icon="inbox" value="15" description="Produits sous le seuil minimal."></app-info-card>
+    <app-info-card color="#3b82f6" icon="team" value="56" description="Partenaires actifs."></app-info-card>
+    <app-info-card color="#10b981" icon="truck" value="8" description="Livreurs partenaires."></app-info-card>
+    <app-info-card color="#ef4444" icon="shop" value="48" description="Fournisseurs travaillant avec nous."></app-info-card>
+</div>
+
+<div class="mt-10 flex gap-30">
+    <app-delivery-validator></app-delivery-validator>
+    <app-info-table></app-info-table>
+</div>

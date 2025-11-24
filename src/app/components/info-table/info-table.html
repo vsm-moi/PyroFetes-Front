@@ -1,0 +1,11 @@
+<div class="documents-section">
+    <h1>Documents récents</h1>
+    <div class="content">
+        @for (doc of purchaseOrder(); track doc.id) {
+            <div>
+                <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" alt="pdf">
+                <p>{{ doc.name }}</p>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,20 @@
+<div class="livraisons-container">
+    <input type="text" placeholder="Rechercher une livraison" class="search-input" (input)="search.set($any($event.target).value)"/>
+
+    <div class="livraisons-list">
+        @for (deliveryItem of filteredLivraisons(); track deliveryItem.id) {
+            <div class="livraison-card">
+                <div class="livraison-info">
+                    <h3>{{ deliveryItem.client }}</h3>
+                    <p class="mr-5">Date d'expédition: {{ deliveryItem.date }}</p>
+                    <p>Produits : {{ deliveryItem.produits }}</p>
+                </div>
+
+                <button nz-button nzType="primary" [nzSize]="size" nzShape="round" (click)="validate(deliveryItem.id)">
+                    <nz-icon nzType="check" />
+                    Valider
+                </button>
+            </div>
+        }
+    </div>
+</div>

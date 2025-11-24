@@ -1,11 +1,19 @@
 import { Component } from '@angular/core';
-import {ModalNav} from "../../components/modal-nav/modal-nav";
-import {NzIconDirective} from "ng-zorro-antd/icon";
+import {InfoCard} from "../../components/info-card/info-card";
+import {DeliveryValidator} from "../../components/delivery-validator/delivery-validator";
+import {InfoTable} from "../../components/info-table/info-table";
 
 @Component({
   selector: 'app-welcome',
-    imports: [],
+    imports: [
+        InfoCard,
+        DeliveryValidator,
+        InfoTable,
+    ],
   templateUrl: './welcome.html',
   styleUrl: './welcome.css'
 })
-export class Welcome {}
+
+export class Welcome {
+
+}
