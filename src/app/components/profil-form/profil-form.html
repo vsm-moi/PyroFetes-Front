@@ -5,7 +5,7 @@
         </nz-form-label>
 
         <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
-            <input nz-input placeholder="Alain" formControlName="name">
+            <input nz-input placeholder="Prénom" formControlName="name">
         </nz-form-control>
     </nz-form-item>
     <nz-form-item nz-flex>
@@ -14,18 +14,24 @@
         </nz-form-label>
 
         <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
-            <input nz-input placeholder="alain.terieur@pyrofetes.fr" formControlName="email">
+            <input nz-input placeholder="Email" formControlName="email">
         </nz-form-control>
     </nz-form-item>
+
     <nz-form-item nz-flex>
         <nz-form-label nzSpan="9" nzRequired>
             Fonction
         </nz-form-label>
 
         <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
-            <input nz-input placeholder="visiteur" formControlName="fonction">
+            <nz-select formControlName="fonction" [nzPlaceHolder]="'Choisir une fonction'">
+                <nz-option nzLabel="Admin" nzValue="Admin"></nz-option>
+                <nz-option nzLabel="Visiteur" nzValue="Visiteur"></nz-option>
+                <nz-option nzLabel="Partenaire" nzValue="Partenaire"></nz-option>
+            </nz-select>
         </nz-form-control>
     </nz-form-item>
+
     <nz-form-item nz-flex>
         <nz-form-label nzSpan="9" nzRequired>
             Mot de passe
