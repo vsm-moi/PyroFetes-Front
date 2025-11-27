@@ -18,9 +18,7 @@
                 <td>{{user.fonction}}</td>
                 <td>
                     <div style="justify-content: center; display: flex">
-                        <app-modal-nav nameIcon="edit" name="Modification de l'utilisateur" class="cursor-pointer">
-                            <app-profil-form></app-profil-form>
-                        </app-modal-nav>
+                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditModal(user)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
                         <div>
                             <nz-icon nzType="delete" nzTheme="outline" (click)="delete(user.id)" class="cursor-pointer text-red-700"/>
@@ -31,3 +29,9 @@
         }
     </tbody>
 </nz-table>
+
+<div class="hidden">
+    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modifier'" (ok)="onModalOk(selectedUser.id, updateUser, modalNav)" (cancel)="onModalCancel(modalNav)">
+        <app-profil-form #updateUser [user]="selectedUser"></app-profil-form>
+    </app-modal-nav>
+</div>

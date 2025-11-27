@@ -48,8 +48,6 @@ export class User {
             const users = this.createUser().profilForm.getRawValue();
             await firstValueFrom(this.usersService.createUserEndpoint(users))
 
-            console.log(users)
-
             this.notificationService.success(
                 'Success',
                 'Utilisateur crée'
