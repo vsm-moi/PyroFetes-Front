@@ -1,4 +1,4 @@
-<form nz-form nzLayout="horizontal" [formGroup]="supplierForm" (ngSubmit)="submitForm()">
+<form nz-form nzLayout="horizontal" [formGroup]="supplierForm">
 
     <nz-form-item nz-flex>
         <nz-form-label nzSpan="9" nzRequired>
@@ -51,15 +51,6 @@
         </nz-form-label>
         <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
             <input nz-input placeholder="Délai Moyen" formControlName="deliveryDelay">
-        </nz-form-control>
-    </nz-form-item>
-
-    <nz-form-item nz-flex>
-        <nz-form-label nzSpan="9" nzRequired>
-            Produits
-        </nz-form-label>
-        <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
-            <input nz-input placeholder="Produits" formControlName="product">
         </nz-form-control>
     </nz-form-item>
 
