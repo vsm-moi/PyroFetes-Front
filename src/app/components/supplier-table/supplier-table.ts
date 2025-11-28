@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
+import {Component, inject, OnInit, signal, viewChild} from '@angular/core';
 import {ModalNav} from "../modal-nav/modal-nav";
 import {NzDividerComponent} from "ng-zorro-antd/divider";
 import {NzIconDirective} from "ng-zorro-antd/icon";
 import {NzTableComponent} from "ng-zorro-antd/table";
 import {ModalButton} from "../modal-button/modal-button";
-import {DatePipe} from "@angular/common";
 import {SupplierForm} from "../supplier-form/supplier-form";
-import {SupplierInfo} from "../../interfaces/supplier.interface";
-import {DelivererForm} from "../deliverer-form/deliverer-form";
+import {GetSupplierDto, SuppliersService} from "../../services/api";
+import {NzNotificationService} from "ng-zorro-antd/notification";
+import {firstValueFrom} from "rxjs";
 
 @Component({
     selector: 'app-supplier-table',
@@ -23,112 +23,92 @@ import {DelivererForm} from "../deliverer-form/deliverer-form";
     styleUrl: './supplier-table.css',
 })
 
-export class SupplierTable {
-    listOfSupplier: SupplierInfo[] = [
-        {
-            name: "PyroNova",
-            email: "contact@pyronova.com",
-            phone: "+33 1 45 23 67 89",
-            address: "12 Rue des Artisans",
-            zipCode: "69003",
-            city: "Lyon",
-            deliveryDelay: 4,
-            products: []
-        },
-        {
-            name: "FX Industries",
-            email: "sales@fxindus.com",
-            phone: "+33 2 41 22 90 10",
-            address: "118 Avenue Lumière",
-            zipCode: "49000",
-            city: "Angers",
-            deliveryDelay: 6,
-            products: []
-        },
-        {
-            name: "EuroFire",
-            email: "info@eurofire.eu",
-            phone: "+33 1 80 22 11 77",
-            address: "2 Avenue de l’Europe",
-            zipCode: "75012",
-            city: "Paris",
-            deliveryDelay: 3,
-            products: []
-        },
-        {
-            name: "FlashEffect",
-            email: "contact@flasheffect.fr",
-            phone: "+33 4 72 81 91 22",
-            address: "44 Rue Centrale",
-            zipCode: "69007",
-            city: "Lyon",
-            deliveryDelay: 5,
-            products: []
-        },
-        {
-            name: "StageLight FX",
-            email: "support@stagelightfx.com",
-            phone: "+33 5 55 74 99 31",
-            address: "99 Boulevard du Progrès",
-            zipCode: "31000",
-            city: "Toulouse",
-            deliveryDelay: 7,
-            products: []
-        },
-        {
-            name: "NovaSpark",
-            email: "hello@novaspark.fr",
-            phone: "+33 3 29 55 11 88",
-            address: "7 Rue de la Source",
-            zipCode: "54000",
-            city: "Nancy",
-            deliveryDelay: 4,
-            products: []
-        },
-        {
-            name: "FXWare",
-            email: "contact@fxware.eu",
-            phone: "+33 4 75 55 66 44",
-            address: "123 Route du Nord",
-            zipCode: "38000",
-            city: "Grenoble",
-            deliveryDelay: 6,
-            products: []
-        },
-        {
-            name: "PyroSet",
-            email: "info@pyroset.com",
-            phone: "+33 1 61 73 55 00",
-            address: "5 Chemin des Prés",
-            zipCode: "95000",
-            city: "Cergy",
-            deliveryDelay: 2,
-            products: []
-        },
-        {
-            name: "SkyFX",
-            email: "support@skyfx.fr",
-            phone: "+33 6 55 88 22 11",
-            address: "1 Rue du Ciel",
-            zipCode: "33000",
-            city: "Bordeaux",
-            deliveryDelay: 5,
-            products: []
-        },
-        {
-            name: "SparkLab",
-            email: "sales@sparklab.eu",
-            phone: "+33 2 33 55 77 12",
-            address: "33 Rue du Port",
-            zipCode: "14000",
-            city: "Caen",
-            deliveryDelay: 4,
-            products: []
-        }
-    ];
+export class SupplierTable implements OnInit {
+    private suppliersService = inject(SuppliersService);
+    private notificationService = inject(NzNotificationService)
+    suppliers = signal<GetSupplierDto[]>([]);
+    suppliersLoading = signal<boolean>(false);
+    updateSupplier = viewChild.required<SupplierForm>('supplierForm');
+    modal = viewChild.required<ModalNav>('modalNav');
 
-    delete() {
-        return
+    async ngOnInit() {
+        await this.fetchSuppliers();
+    }
+
+    async fetchSuppliers() {
+        this.suppliersLoading.set(true)
+
+        try {
+            const suppliers = await firstValueFrom(this.suppliersService.getAllSuppliersEndpoint())
+            this.suppliers.set(suppliers);
+        } catch (e) {
+            this.notificationService.error(
+                'Erreur',
+                'Erreur de communication avec l\'API'
+            )
+        }
+        this.suppliersLoading.set(false)
+    }
+
+    async delete(supplier:number) {
+        try {
+            await firstValueFrom(this.suppliersService.deleteSupplierEndpoint(supplier))
+            this.notificationService.success(
+                'Success',
+                'Suppression effectuée'
+            )
+        } catch (e) {
+            this.notificationService.error(
+                'Erreur',
+                'Impossible de supprimer la ligne'
+            )
+        }
+        await this.fetchSuppliers();
+    }
+
+    async edit(id: number, updateSupplierComponent: SupplierForm) {
+        if (updateSupplierComponent.supplierForm.invalid) {
+            this.notificationService.error(
+                'Erreur',
+                'Erreur d\'écriture dans le formulaire'
+            )
+            return;
+        }
+
+        try {
+
+            const suppliers = updateSupplierComponent.supplierForm.getRawValue();
+            await firstValueFrom(this.suppliersService.updateSupplierEndpoint(id, suppliers))
+
+            this.notificationService.success(
+                'Success',
+                'Fournisseur modifié'
+            )
+        } catch (e) {
+            console.error(e);
+            this.notificationService.error(
+                'Erreur',
+                'Erreur lors de la modification'
+            )
+        }
+    }
+
+    selectedSupplier: GetSupplierDto | null = null;
+    openEditModal(supplier: GetSupplierDto) {
+        this.selectedSupplier = { ...supplier };
+        this.modal().showModal();
+    }
+
+    async onModalOk(supplierId: number, updateSupplierComponent: SupplierForm, modal: ModalNav) {
+        if (!this.selectedSupplier) return;
+
+        await this.edit(supplierId, updateSupplierComponent);
+        updateSupplierComponent.supplierForm.reset();
+        modal.isVisible = false;
+        await this.fetchSuppliers();
+    }
+
+    onModalCancel(modal: ModalNav) {
+        modal.isVisible = false;
     }
 }
-

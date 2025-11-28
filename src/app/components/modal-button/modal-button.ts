@@ -3,13 +3,13 @@ import {NzModalComponent} from "ng-zorro-antd/modal";
 import {NzButtonComponent} from "ng-zorro-antd/button";
 
 @Component({
-  selector: 'app-modal-button',
+    selector: 'app-modal-button',
     imports: [
         NzModalComponent,
         NzButtonComponent,
     ],
-  templateUrl: './modal-button.html',
-  styleUrl: './modal-button.css',
+    templateUrl: './modal-button.html',
+    styleUrl: './modal-button.css',
 })
 
 export class ModalButton {

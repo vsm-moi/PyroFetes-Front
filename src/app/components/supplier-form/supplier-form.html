@@ -1,4 +1,4 @@
-<form nz-form nzLayout="horizontal" [formGroup]="supplierForm" (ngSubmit)="submitForm()">
+<form nz-form nzLayout="horizontal" [formGroup]="supplierForm">
 
     <nz-form-item nz-flex>
         <nz-form-label nzSpan="9" nzRequired>
@@ -38,6 +38,15 @@
 
     <nz-form-item nz-flex>
         <nz-form-label nzSpan="9" nzRequired>
+            Code Postal
+        </nz-form-label>
+        <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
+            <input nz-input placeholder="Code Postal" formControlName="zipCode">
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9" nzRequired>
             Ville
         </nz-form-label>
         <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
@@ -50,16 +59,7 @@
             Délai Moyen
         </nz-form-label>
         <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
-            <input nz-input placeholder="Délai Moyen" formControlName="deliveryDelay">
-        </nz-form-control>
-    </nz-form-item>
-
-    <nz-form-item nz-flex>
-        <nz-form-label nzSpan="9" nzRequired>
-            Produits
-        </nz-form-label>
-        <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
-            <input nz-input placeholder="Produits" formControlName="product">
+            <input nz-input type="number" placeholder="Délai Moyen" formControlName="deliveryDelay">
         </nz-form-control>
     </nz-form-item>
 
