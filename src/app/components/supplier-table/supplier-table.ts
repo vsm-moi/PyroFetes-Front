@@ -78,7 +78,6 @@ export class SupplierTable implements OnInit {
         try {
 
             const suppliers = updateSupplierComponent.supplierForm.getRawValue();
-
             await firstValueFrom(this.suppliersService.updateSupplierEndpoint(id, suppliers))
 
             this.notificationService.success(

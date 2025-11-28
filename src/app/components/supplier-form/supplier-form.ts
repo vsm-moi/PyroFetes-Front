@@ -27,11 +27,13 @@ export class SupplierForm {
         email: new FormControl<string>(null, [Validators.required]),
         phone: new FormControl<string>(null, [Validators.required]),
         address: new FormControl<string>(null, [Validators.required]),
+        zipCode: new FormControl<string>(null, [Validators.required]),
         city: new FormControl<string>(null, [Validators.required]),
         deliveryDelay: new FormControl<string>(null, [Validators.required]),
 
     })
-    supplier= input.required<GetSupplierDto | null>();
+
+    supplier= input<GetSupplierDto>();
     constructor() {
         effect(() => {
             if (this.supplier()) {
@@ -40,6 +42,7 @@ export class SupplierForm {
                     email: this.supplier().email,
                     phone: this.supplier().phone,
                     address: this.supplier().address,
+                    zipCode: this.supplier().zipCode,
                     city: this.supplier().city,
                     deliveryDelay: this.supplier().deliveryDelay,
                 });

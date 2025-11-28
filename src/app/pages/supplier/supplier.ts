@@ -21,7 +21,7 @@ import {firstValueFrom} from "rxjs";
 export class Supplier {
     modal = viewChild.required<ModalButton>('modalButton');
     createSupplier = viewChild.required<SupplierForm>('supplierForm');
-    suppliersTable = viewChild.required<SupplierTable>('suppliersTable');
+    supplierTable = viewChild.required<SupplierTable>('supplierTable');
     private usersService = inject(SuppliersService);
     private notificationService = inject(NzNotificationService)
 
@@ -29,7 +29,7 @@ export class Supplier {
         await this.addSupplier()
         this.createSupplier().supplierForm.reset();
         this.modal().isVisible = false;
-        await this.suppliersTable().fetchSuppliers()
+        await this.supplierTable().fetchSuppliers()
     }
 
     onModalCancel() {
