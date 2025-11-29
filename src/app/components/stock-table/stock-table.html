@@ -1,6 +1,6 @@
 <nz-table
-    #rowSelectionTable
-    [nzData]="listOfData"
+    [nzData]="products()"
+    [nzFrontPagination]="false"
     (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
 >
     <thead>
@@ -26,36 +26,39 @@
     </thead>
 
     <tbody class="text-center">
-        @for (data of rowSelectionTable.data; track data.id) {
+        @for (product of products(); track product.id) {
             <tr>
                 <td nzWidth="40px">
                     <label
                             nz-checkbox
-                            [ngModel]="setOfCheckedId.has(data.id)"
-                            (ngModelChange)="onItemChecked(data.id, $event)"
+                            [ngModel]="setOfCheckedId.has(product.id)"
+                            (ngModelChange)="onItemChecked(product.id, $event)"
                     ></label>
                 </td>
 
-                <td>{{ data.product.name }}</td>
-                <td>{{ data.product.reference }}</td>
-                <td>{{ data.product.nec }}</td>
-                <td>{{ data.product.caliber }}</td>
-                <td>{{ data.product.weight }}</td>
-                <td>{{ data.product.duration }}</td>
-                <td>{{ data.quantity }}</td>
-                <td>{{ data.product.minimalQuantity }}</td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.references }}</td>
+                <td>{{ product.nec }}</td>
+                <td>{{ product.caliber }}</td>
+                <td>{{ product.weight }}</td>
+                <td>{{ product.duration }}</td>
+                <td> Quantité totale ??? </td>
+                <td>{{ product.minimalQuantity }}</td>
 
                 <td>
                     <div style="justify-content: center; display: flex">
-                        <app-modal-nav nameIcon="edit" name="Modification de la quantité minimale">
-                            <app-stock-form></app-stock-form>
-                        </app-modal-nav>
+                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditModal(product)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="delete" (click)="delete()" nzTheme="outline"
-                                 class="cursor-pointer text-red-700"/>
+                        <nz-icon nzType="delete" nzTheme="outline" (click)="delete(product.id)" class="text-red-600 cursor-pointer"></nz-icon>
                     </div>
                 </td>
             </tr>
         }
     </tbody>
 </nz-table>
+
+<div class="hidden">
+    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modifier'" (ok)="onModalOk(selectedProduct.id, stockForm, modalNav)" (cancel)="onModalCancel(modalNav)">
+        <app-stock-form #stockForm [product]="selectedProduct"></app-stock-form>
+    </app-modal-nav>
+</div>
