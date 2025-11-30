@@ -5,7 +5,7 @@ import {NzIconDirective} from "ng-zorro-antd/icon";
 import {NzTableComponent} from "ng-zorro-antd/table";
 import {ModalButton} from "../modal-button/modal-button";
 import {SupplierForm} from "../supplier-form/supplier-form";
-import {GetSupplierDto, SuppliersService} from "../../services/api";
+import {GetPriceDto, GetSupplierDto, SuppliersService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
 
