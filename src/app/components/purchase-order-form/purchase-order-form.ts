@@ -25,15 +25,4 @@ export class PurchaseOrderForm {
     purchaseOrderForm: FormGroup = new FormGroup({
         purchaseCondition: new FormControl<string>(null,[Validators.required])
     })
-
-    submitForm() {
-        // Pour annuler si le formulaire est invalide
-        if (this.purchaseOrderForm.invalid) return;
-
-        // Pour obtenir la valeur du formulaire
-        console.log(this.purchaseOrderForm.getRawValue())
-
-        // Pour vider le formulaire
-        this.purchaseOrderForm.reset()
-    }
 }
