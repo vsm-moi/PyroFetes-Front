@@ -1,6 +1,7 @@
 <nz-table
     [nzData]="products()"
     [nzFrontPagination]="false"
+    [nzLoading]="productsLoading()"
     (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
 >
     <thead>

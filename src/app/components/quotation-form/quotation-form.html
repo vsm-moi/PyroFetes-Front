@@ -1,4 +1,4 @@
-<form nz-form nzLayout="horizontal" [formGroup]="QuotationForm" (ngSubmit)="submitForm()">
+<form nz-form nzLayout="horizontal" [formGroup]="QuotationForm">
     <nz-form-item nz-flex>
         <nz-form-label nzSpan="9">
             Message du devis
@@ -16,16 +16,6 @@
 
         <nz-form-control nzSpan="12">
             <input nz-input placeholder="Conditions de vente" formControlName="quotationConditionsSale">
-        </nz-form-control>
-    </nz-form-item>
-
-    <nz-form-item nz-flex>
-        <nz-form-label nzSpan="9" nzRequired>
-            Fournisseur
-        </nz-form-label>
-
-        <nz-form-control nzSpan="12">
-            <input nz-input placeholder="Fournisseur" formControlName="quotationProvider">
         </nz-form-control>
     </nz-form-item>
 </form>
