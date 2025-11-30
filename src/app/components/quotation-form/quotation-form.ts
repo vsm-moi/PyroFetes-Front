@@ -26,15 +26,4 @@ export class QuotationForm {
         quotationMessage: new FormControl<string>(null),
         quotationConditionsSale: new FormControl<string>(null),
     })
-
-    submitForm() {
-        // Pour annuler si le formulaire est invalide
-        if (this.QuotationForm.invalid) return;
-
-        // Pour obtenir la valeur du formulaire
-        console.log(this.QuotationForm.getRawValue())
-
-        // Pour vider le formulaire
-        this.QuotationForm.reset()
-    }
 }
