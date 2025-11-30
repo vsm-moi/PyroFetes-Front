@@ -1,4 +1,7 @@
-<nz-table #basicTable [nzData]="deliveryNotes" class="mr-7">
+<nz-table  [nzData]="deliveryNotes()"
+           class="mr-7"
+           [nzFrontPagination]="false"
+           [nzLoading]="deliveryNotesLoading()">
     <thead>
         <tr class="text-center">
             <th>Numéro de livraison</th>
@@ -11,17 +14,17 @@
         </tr>
     </thead >
     <tbody class="text-center">
-        @for (data of basicTable.data; track data) {
+        @for (deliveryNote of deliveryNotes(); track deliveryNote.id) {
             <tr>
-                <td>{{data.trackingNumber}}</td>
-                <td>{{data.deliverer}}</td>
-                <td>{{data.expeditionDate | date: 'dd/MM/yyyy'}}</td>
-                <td>{{data.estimateDeliveryDate | date: 'dd/MM/yyyy'}}</td>
-                <td>{{data.realDeliveryDate | date: 'dd/MM/yyyy'}}</td>
+                <td>{{deliveryNote.trackingNumber}}</td>
+                <td>{{deliveryNote.delivererTransporter}}</td>
+                <td>{{deliveryNote.expeditionDate | date: 'dd/MM/yyyy'}}</td>
+                <td>{{deliveryNote.estimateDeliveryDate | date: 'dd/MM/yyyy'}}</td>
+                <td>{{deliveryNote.realDeliveryDate | date: 'dd/MM/yyyy'}}</td>
                 <td>
                     <app-modal-button type="link" name="Voir les produits">
                         <div style="max-height: 400px; overflow-y: auto;">
-                            <nz-table [nzData]="data.productDelivery">
+                            <nz-table [nzData]="deliveryNotes()">
                                 <thead>
                                     <tr class="text-center">
                                         <th>Réference</th>
@@ -30,10 +33,10 @@
                                     </tr>
                                 </thead>
                                 <tbody class="text-center">
-                                    @for (product of data.productDelivery; track product) {
+                                    @for (product of deliveryNote.products; track product.productId) {
                                         <tr>
-                                            <td>{{product.product.reference}}</td>
-                                            <td>{{product.product.name}}</td>
+                                            <td>{{product.productReference}}</td>
+                                            <td>{{product.productName}}</td>
                                             <td>{{product.quantity}}</td>
                                         </tr>
                                     }
@@ -49,11 +52,11 @@
                         </app-modal-nav>
                         <nz-divider nzType="vertical"></nz-divider>
                         <div>
-                            <nz-icon nzType="delete" nzTheme="outline" (click)="delete()" class="cursor-pointer text-red-700"/>
+                            <nz-icon nzType="delete" nzTheme="outline" (click)="delete(deliveryNote.id)" class="cursor-pointer text-red-700"/>
                         </div>
                         <nz-divider nzType="vertical"></nz-divider>
                         <div>
-                            <nz-icon nzType="export" nzTheme="outline" (click)="export()" class="cursor-pointer text-green-700"/>
+                            <nz-icon nzType="export" nzTheme="outline" (click)="export(deliveryNote.id)" class="cursor-pointer text-green-700"/>
                         </div>
                     </div>
                 </td>

@@ -2,8 +2,6 @@ import {Component, inject, OnInit, signal, viewChild} from '@angular/core';
 import {ModalNav} from "../modal-nav/modal-nav";
 import {NzIconDirective} from "ng-zorro-antd/icon";
 import {NzTableComponent} from "ng-zorro-antd/table";
-import {StockForm} from "../stock-form/stock-form";
-import {UserInfo} from "../../interfaces/user.interface";
 import {ProfilForm} from "../profil-form/profil-form";
 import {NzDividerComponent} from "ng-zorro-antd/divider";
 import {GetUserDto, UsersService} from "../../services/api";
