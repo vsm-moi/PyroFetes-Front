@@ -9,6 +9,7 @@ import {DelivereryNoteForm} from "../deliverery-note-form/deliverery-note-form";
 import {DeliverynotesService, GetDeliveryNoteDto} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
+import {format} from "date-fns";
 
 @Component({
   selector: 'app-deliverery-note-table',
@@ -25,7 +26,7 @@ import {firstValueFrom} from "rxjs";
   styleUrl: './deliverery-note-table.css',
 })
 export class DelivereryNoteTable implements OnInit {
-    private DeliveryNotesService = inject(DeliverynotesService);
+    private deliveryNotesService = inject(DeliverynotesService);
     private notificationService = inject(NzNotificationService)
     deliveryNotes = signal<GetDeliveryNoteDto[]>([]);
     deliveryNotesLoading = signal<boolean>(false);
@@ -38,7 +39,7 @@ export class DelivereryNoteTable implements OnInit {
         this.deliveryNotesLoading.set(true)
 
         try {
-            const deliveryNotes = await firstValueFrom(this.DeliveryNotesService.getAllDeliveryNoteEndpoint())
+            const deliveryNotes = await firstValueFrom(this.deliveryNotesService.getAllDeliveryNoteEndpoint())
             this.deliveryNotes.set(deliveryNotes);
         } catch (e) {
             this.notificationService.error(
@@ -51,7 +52,7 @@ export class DelivereryNoteTable implements OnInit {
 
     async delete(deliveryNote:number) {
         try {
-            await firstValueFrom(this.DeliveryNotesService.deleteDeliveryNoteEndpoint(deliveryNote));
+            await firstValueFrom(this.deliveryNotesService.deleteDeliveryNoteEndpoint(deliveryNote));
             this.notificationService.success(
                 'Success',
                 'Suppression effectuée'
@@ -63,6 +64,35 @@ export class DelivereryNoteTable implements OnInit {
             )
         }
         await this.fetchDeliveryNotes();
+    }
+
+    async validate(deliveryNote:number) {
+        try {
+            const PatchRealDate = {
+                realDeliveryDate: format(new Date(), 'yyyy-MM-dd')
+            };
+
+            try {
+                await firstValueFrom(this.deliveryNotesService.patchRealDeliveryDateEndpoint(deliveryNote, PatchRealDate))
+
+                this.notificationService.success(
+                    'Success',
+                    'Date actualisée'
+                )
+            } catch (e) {
+                this.notificationService.error(
+                    'Erreur',
+                    'La date à déjà été actualisée'
+                )
+            }
+        } catch (e) {
+            this.notificationService.error(
+                'Erreur',
+                'Erreur d\'actualisation de la date'
+            )
+        }
+
+        await this.fetchDeliveryNotes()
     }
 
     export(deliveryNote: number) {
