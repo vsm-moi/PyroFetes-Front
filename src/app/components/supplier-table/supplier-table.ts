@@ -5,9 +5,10 @@ import {NzIconDirective} from "ng-zorro-antd/icon";
 import {NzTableComponent} from "ng-zorro-antd/table";
 import {ModalButton} from "../modal-button/modal-button";
 import {SupplierForm} from "../supplier-form/supplier-form";
-import {GetPriceDto, GetSupplierDto, SuppliersService} from "../../services/api";
+import {GetPriceDto, GetSupplierDto, PricesService, SuppliersService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
+import {PriceForm} from "../price-form/price-form";
 
 @Component({
     selector: 'app-supplier-table',
@@ -18,6 +19,7 @@ import {firstValueFrom} from "rxjs";
         NzTableComponent,
         ModalButton,
         SupplierForm,
+        PriceForm,
     ],
     templateUrl: './supplier-table.html',
     styleUrl: './supplier-table.css',
@@ -25,82 +27,70 @@ import {firstValueFrom} from "rxjs";
 
 export class SupplierTable implements OnInit {
     private suppliersService = inject(SuppliersService);
-    private notificationService = inject(NzNotificationService)
+    private pricesService = inject(PricesService);
+    private notificationService = inject(NzNotificationService);
     suppliers = signal<GetSupplierDto[]>([]);
     suppliersLoading = signal<boolean>(false);
     updateSupplier = viewChild.required<SupplierForm>('supplierForm');
-    modal = viewChild.required<ModalNav>('modalNav');
+    supplierModal = viewChild.required<ModalNav>('supplierModal');
+    productModal = viewChild.required<ModalNav>('productModal');
+    selectedSupplier: GetSupplierDto | null = null;
+    selectedProduct: GetPriceDto | null = null;
+    selectedProductSupplierId: number | null = null;
 
     async ngOnInit() {
         await this.fetchSuppliers();
     }
 
     async fetchSuppliers() {
-        this.suppliersLoading.set(true)
-
+        this.suppliersLoading.set(true);
         try {
-            const suppliers = await firstValueFrom(this.suppliersService.getAllSuppliersEndpoint())
+            const suppliers = await firstValueFrom(this.suppliersService.getAllSuppliersEndpoint());
             this.suppliers.set(suppliers);
         } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur de communication avec l\'API'
-            )
+            this.notificationService.error('Erreur', 'Erreur de communication avec l\'API');
         }
-        this.suppliersLoading.set(false)
-    }
-
-    async delete(supplier:number) {
-        try {
-            await firstValueFrom(this.suppliersService.deleteSupplierEndpoint(supplier))
-            this.notificationService.success(
-                'Success',
-                'Suppression effectuée'
-            )
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Impossible de supprimer la ligne'
-            )
-        }
-        await this.fetchSuppliers();
+        this.suppliersLoading.set(false);
     }
 
     async edit(id: number, updateSupplierComponent: SupplierForm) {
         if (updateSupplierComponent.supplierForm.invalid) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur d\'écriture dans le formulaire'
-            )
+            this.notificationService.error('Erreur', 'Erreur d\'écriture dans le formulaire');
             return;
         }
-
         try {
-
             const suppliers = updateSupplierComponent.supplierForm.getRawValue();
-            await firstValueFrom(this.suppliersService.updateSupplierEndpoint(id, suppliers))
-
-            this.notificationService.success(
-                'Success',
-                'Fournisseur modifié'
-            )
+            await firstValueFrom(this.suppliersService.updateSupplierEndpoint(id, suppliers));
+            this.notificationService.success('Success', 'Fournisseur modifié');
         } catch (e) {
             console.error(e);
-            this.notificationService.error(
-                'Erreur',
-                'Erreur lors de la modification'
-            )
+            this.notificationService.error('Erreur', 'Erreur lors de la modification');
         }
     }
 
-    selectedSupplier: GetSupplierDto | null = null;
-    openEditModal(supplier: GetSupplierDto) {
-        this.selectedSupplier = { ...supplier };
-        this.modal().showModal();
+    async delete(supplier: number) {
+        try {
+            await firstValueFrom(this.suppliersService.deleteSupplierEndpoint(supplier));
+            this.notificationService.success('Succès', 'Suppression effectuée');
+            await this.fetchSuppliers();
+        } catch (e) {
+            this.notificationService.error('Erreur', 'Impossible de supprimer la ligne');
+        }
     }
 
-    async onModalOk(supplierId: number, updateSupplierComponent: SupplierForm, modal: ModalNav) {
-        if (!this.selectedSupplier) return;
+    openEditModal(supplier: GetSupplierDto) {
+        this.selectedSupplier = { ...supplier };
+        this.supplierModal().showModal();
+    }
+
+    openEditProductModal(product: GetPriceDto, supplierId: number) {
+        this.selectedProduct = { ...product };
+        this.selectedProductSupplierId = supplierId;
+        this.productModal().showModal();
+    }
+
+    async onModalOk(supplierId: number | undefined, updateSupplierComponent: SupplierForm, modal: ModalNav) {
+        if (!supplierId || !this.selectedSupplier) return;
 
         await this.edit(supplierId, updateSupplierComponent);
         updateSupplierComponent.supplierForm.reset();
@@ -108,7 +98,55 @@ export class SupplierTable implements OnInit {
         await this.fetchSuppliers();
     }
 
+    async onModalProductOk(
+        productId: number | undefined,
+        supplierId: number | null | undefined,
+        updateProductComponent: PriceForm,
+        modal: ModalNav
+    ) {
+        if (productId == null || supplierId == null || !this.selectedProduct) {
+            this.notificationService.error('Erreur', 'Identifiants produit/fournisseur manquants');
+            return;
+        }
+
+        await this.editPrice(productId, supplierId, updateProductComponent);
+        updateProductComponent.priceForm.reset();
+        modal.isVisible = false;
+        await this.fetchSuppliers();
+    }
+
     onModalCancel(modal: ModalNav) {
         modal.isVisible = false;
+    }
+
+    async editPrice(productId: number, supplierId: number, updateProductComponent: PriceForm) {
+        if (updateProductComponent.priceForm.invalid) {
+            this.notificationService.error('Erreur', 'Erreur d\'écriture dans le formulaire');
+            return;
+        }
+        try {
+            const formValue = updateProductComponent.priceForm.getRawValue();
+            const body = {
+                productId,
+                supplierId,
+                sellingPrice: Number(formValue.price),
+            };
+            await firstValueFrom(this.pricesService.patchPriceEndpoint(productId, supplierId, body));
+            this.notificationService.success('Success', 'Prix modifié');
+        } catch (e) {
+            console.error(e);
+            this.notificationService.error('Erreur', 'Erreur lors de la modification');
+        }
+    }
+
+
+    async deleteProduct(idProduct: number, idSupplier: number) {
+        try {
+            await firstValueFrom(this.pricesService.deletePriceEndpoint(idProduct, idSupplier));
+            this.notificationService.success('Succès', 'Produit supprimé');
+            await this.fetchSuppliers();
+        } catch (e) {
+            this.notificationService.error('Erreur', 'Impossible de supprimer le produit');
+        }
     }
 }
