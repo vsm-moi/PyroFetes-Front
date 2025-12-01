@@ -4,7 +4,7 @@
             Transporteur
         </nz-form-label>
 
-        <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
+        <nz-form-control nzSpan="9" nzErrorTip="Ce champ est requis">
             <nz-select formControlName="deliverer" [nzPlaceHolder]="'Choisir un transporteur'" nzShowSearch [nzFilterOption]="filter">
                 @for (deliverer of deliverers(); track deliverer.id) {
                     <nz-option [nzValue]="deliverer.id" [nzLabel]="deliverer.transporter"></nz-option>
