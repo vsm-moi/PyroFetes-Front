@@ -50,6 +50,7 @@ export class PurchaseOrderTable implements OnInit {
     }
 
     async delete(purchaseOrderId:number) {
+        this.purchaseOrdersLoading.set(true)
         try {
             await firstValueFrom(this.purchaseOrdersService.deletePurchaseOrderEndpoint(purchaseOrderId))
             this.notificationService.success(
@@ -62,10 +63,12 @@ export class PurchaseOrderTable implements OnInit {
                 'Impossible de supprimer la ligne'
             )
         }
+        this.purchaseOrdersLoading.set(false)
         await this.fetchPurchaseOrder();
     }
 
     async export(purchaseOrderId: number){
+        this.purchaseOrdersLoading.set(true)
         try {
             const pdf = await firstValueFrom(
                 this.purchaseOrdersService.getPurchaseOrderPdfEndpoint(purchaseOrderId, "response")
@@ -78,6 +81,7 @@ export class PurchaseOrderTable implements OnInit {
                 'Impossible de générer un PDF'
             );
         }
+        this.purchaseOrdersLoading.set(false)
     }
 
     transfer() {
