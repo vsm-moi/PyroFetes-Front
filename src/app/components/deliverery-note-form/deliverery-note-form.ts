@@ -55,4 +55,20 @@ export class DelivereryNoteForm implements OnInit {
     filter(input: string, option: any) {
         return option.nzLabel.toLowerCase().includes(input.toLowerCase());
     }
+
+    deliveryNote= input<GetDeliveryNoteDto>();
+    constructor() {
+        effect(() => {
+            if (this.deliveryNote()) {
+                this.deliveryNoteForm.patchValue({
+                    trackingNumber: this.deliveryNote().trackingNumber,
+                    expeditionDate: this.deliveryNote().expeditionDate,
+                    realDeliveryDate: this.deliveryNote().expeditionDate,
+                    estimatedDate: this.deliveryNote().expeditionDate,
+                    deliverer: this.deliveryNote().delivererId
+                });
+            }
+        });
+    }
+
 }
