@@ -28,7 +28,7 @@ import {firstValueFrom} from "rxjs";
 })
 export class DelivereryNoteForm implements OnInit {
     deliveryNoteForm: FormGroup = new FormGroup({
-        trackingNumber: new FormControl<string>("TRK-" + Date.now),
+        trackingNumber: new FormControl<string>(null),
         deliverer: new FormControl<string>(null,[Validators.required]),
         expeditionDate: new FormControl(null,[Validators.required]),
         estimatedDate: new FormControl(null),

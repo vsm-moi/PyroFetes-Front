@@ -35,6 +35,7 @@ export * from './patch-supplier-delivery-delay-dto';
 export * from './patch-user-password-dto';
 export * from './patch-ware-house-product-quantity-dto';
 export * from './update-deliverer-dto';
+export * from './update-delivery-note-dto';
 export * from './update-product-dto';
 export * from './update-supplier-dto';
 export * from './update-user-dto';
