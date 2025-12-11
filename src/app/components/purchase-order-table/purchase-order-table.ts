@@ -8,6 +8,7 @@ import {ModalButton} from "../modal-button/modal-button";
 import {GetPurchaseOrderDto, PurchaseordersService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
+import {FileService} from "../../services/file.service";
 
 @Component({
   selector: 'app-purchase-order-table',
@@ -24,7 +25,8 @@ import {firstValueFrom} from "rxjs";
 })
 export class PurchaseOrderTable implements OnInit {
     private purchaseOrdersService = inject(PurchaseordersService);
-    private notificationService = inject(NzNotificationService)
+    private notificationService = inject(NzNotificationService);
+    private fileService = inject(FileService);
     purchaseOrders = signal<GetPurchaseOrderDto[]>([]);
     purchaseOrdersLoading = signal<boolean>(false);
 
@@ -48,6 +50,7 @@ export class PurchaseOrderTable implements OnInit {
     }
 
     async delete(purchaseOrderId:number) {
+        this.purchaseOrdersLoading.set(true)
         try {
             await firstValueFrom(this.purchaseOrdersService.deletePurchaseOrderEndpoint(purchaseOrderId))
             this.notificationService.success(
@@ -60,11 +63,25 @@ export class PurchaseOrderTable implements OnInit {
                 'Impossible de supprimer la ligne'
             )
         }
+        this.purchaseOrdersLoading.set(false)
         await this.fetchPurchaseOrder();
     }
 
-    export(){
-        return
+    async export(purchaseOrderId: number){
+        this.purchaseOrdersLoading.set(true)
+        try {
+            const pdf = await firstValueFrom(
+                this.purchaseOrdersService.getPurchaseOrderPdfEndpoint(purchaseOrderId, "response")
+            );
+            this.fileService.downloadBlob(pdf)
+        } catch (e) {
+            console.error(e);
+            this.notificationService.error(
+                'Erreur',
+                'Impossible de générer un PDF'
+            );
+        }
+        this.purchaseOrdersLoading.set(false)
     }
 
     transfer() {

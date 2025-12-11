@@ -1,4 +1,4 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, inject, OnInit, signal, viewChild} from '@angular/core';
 import {DatePipe} from "@angular/common";
 import {ModalButton} from "../modal-button/modal-button";
 import {ModalNav} from "../modal-nav/modal-nav";
@@ -10,6 +10,7 @@ import {DeliverynotesService, GetDeliveryNoteDto} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
 import {format} from "date-fns";
+import {FileService} from "../../services/file.service";
 
 @Component({
   selector: 'app-deliverery-note-table',
@@ -27,9 +28,11 @@ import {format} from "date-fns";
 })
 export class DelivereryNoteTable implements OnInit {
     private deliveryNotesService = inject(DeliverynotesService);
-    private notificationService = inject(NzNotificationService)
+    private notificationService = inject(NzNotificationService);
+    private fileService = inject(FileService);
     deliveryNotes = signal<GetDeliveryNoteDto[]>([]);
     deliveryNotesLoading = signal<boolean>(false);
+    modal = viewChild.required<ModalNav>('modalNav');
 
     async ngOnInit() {
         await this.fetchDeliveryNotes();
@@ -37,7 +40,6 @@ export class DelivereryNoteTable implements OnInit {
 
     async fetchDeliveryNotes() {
         this.deliveryNotesLoading.set(true)
-
         try {
             const deliveryNotes = await firstValueFrom(this.deliveryNotesService.getAllDeliveryNoteEndpoint())
             this.deliveryNotes.set(deliveryNotes);
@@ -51,6 +53,7 @@ export class DelivereryNoteTable implements OnInit {
     }
 
     async delete(deliveryNote:number) {
+        this.deliveryNotesLoading.set(true)
         try {
             await firstValueFrom(this.deliveryNotesService.deleteDeliveryNoteEndpoint(deliveryNote));
             this.notificationService.success(
@@ -63,10 +66,12 @@ export class DelivereryNoteTable implements OnInit {
                 'Impossible de supprimer la ligne'
             )
         }
+        this.deliveryNotesLoading.set(false)
         await this.fetchDeliveryNotes();
     }
 
     async validate(deliveryNote:number) {
+        this.deliveryNotesLoading.set(true)
         try {
             const PatchRealDate = {
                 realDeliveryDate: format(new Date(), 'yyyy-MM-dd')
@@ -91,11 +96,24 @@ export class DelivereryNoteTable implements OnInit {
                 'Erreur d\'actualisation de la date'
             )
         }
-
+        this.deliveryNotesLoading.set(false)
         await this.fetchDeliveryNotes()
     }
 
-    export(deliveryNote: number) {
-        return
+    async export(deliveryNoteId: number) {
+        this.deliveryNotesLoading.set(true)
+        try {
+            const pdf = await firstValueFrom(
+                this.deliveryNotesService.getDeliveryNotePdfEndpoint(deliveryNoteId, "response")
+            );
+            this.fileService.downloadBlob(pdf)
+        } catch (e) {
+            console.error(e);
+            this.notificationService.error(
+                'Erreur',
+                'Impossible de générer un PDF'
+            );
+        }
+        this.deliveryNotesLoading.set(false)
     }
 }

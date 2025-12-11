@@ -8,6 +8,7 @@ import {QuotationForm} from "../quotation-form/quotation-form";
 import {GetQuotationDto, QuotationsService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
+import {FileService} from "../../services/file.service";
 
 @Component({
     selector: 'app-quotation-table',
@@ -25,7 +26,8 @@ import {firstValueFrom} from "rxjs";
 
 export class QuotationTable implements OnInit {
     private quotationsService = inject(QuotationsService);
-    private notificationService = inject(NzNotificationService)
+    private notificationService = inject(NzNotificationService);
+    private fileService = inject(FileService);
     quotations = signal<GetQuotationDto[]>([]);
     quotationsLoading = signal<boolean>(false);
 
@@ -49,6 +51,7 @@ export class QuotationTable implements OnInit {
     }
 
     async delete(quotation:number) {
+        this.quotationsLoading.set(true)
         try {
             await firstValueFrom(this.quotationsService.deleteQuotationEndpoint(quotation))
             this.notificationService.success(
@@ -61,7 +64,25 @@ export class QuotationTable implements OnInit {
                 'Impossible de supprimer la ligne'
             )
         }
+        this.quotationsLoading.set(false)
         await this.fetchQuotations();
+    }
+
+    async export(quotationId: number){
+        this.quotationsLoading.set(true)
+        try {
+            const pdf = await firstValueFrom(
+                this.quotationsService.getQuotationPdfEndpoint(quotationId, "response")
+            );
+            this.fileService.downloadBlob(pdf)
+        } catch (e) {
+            console.error(e);
+            this.notificationService.error(
+                'Erreur',
+                'Impossible de générer un PDF'
+            );
+        }
+        this.quotationsLoading.set(false)
     }
 }
 
