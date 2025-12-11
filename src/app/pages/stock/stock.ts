@@ -29,6 +29,9 @@ export class Stock {
     private productsService = inject(ProductsService);
     private notificationService = inject(NzNotificationService)
 
+    onProductSearch(query: string) {
+        this.productTable().applySearch(query);
+    }
     // async onModalOk() {
     //     await this.addSupplier()
     //     this.createSupplier().supplierForm.reset();
