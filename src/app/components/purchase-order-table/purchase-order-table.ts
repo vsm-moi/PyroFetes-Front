@@ -1,14 +1,16 @@
-import {Component, inject, OnInit, signal} from '@angular/core';
+import {Component, inject, OnInit, signal, viewChild} from '@angular/core';
 import {ModalNav} from "../modal-nav/modal-nav";
 import {NzDividerComponent} from "ng-zorro-antd/divider";
 import {NzIconDirective} from "ng-zorro-antd/icon";
 import {NzTableComponent} from "ng-zorro-antd/table";
 import {PurchaseOrderForm} from "../purchase-order-form/purchase-order-form";
 import {ModalButton} from "../modal-button/modal-button";
-import {GetPurchaseOrderDto, PurchaseordersService} from "../../services/api";
+import {GetPurchaseOrderDto, GetQuotationDto, PurchaseordersService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
 import {FileService} from "../../services/file.service";
+import {QuotationForm} from "../quotation-form/quotation-form";
+import {DelivererForm} from "../deliverer-form/deliverer-form";
 
 @Component({
   selector: 'app-purchase-order-table',
@@ -19,6 +21,7 @@ import {FileService} from "../../services/file.service";
         NzTableComponent,
         PurchaseOrderForm,
         ModalButton,
+        DelivererForm,
     ],
   templateUrl: './purchase-order-table.html',
   styleUrl: './purchase-order-table.css',
@@ -29,6 +32,7 @@ export class PurchaseOrderTable implements OnInit {
     private fileService = inject(FileService);
     purchaseOrders = signal<GetPurchaseOrderDto[]>([]);
     purchaseOrdersLoading = signal<boolean>(false);
+    modal = viewChild.required<ModalNav>('modalNav');
 
     async ngOnInit() {
         await this.fetchPurchaseOrder();
@@ -87,4 +91,44 @@ export class PurchaseOrderTable implements OnInit {
     transfer() {
         return
     }
+
+    async edit(id: number, updatePurchaseOrderComponent: PurchaseOrderForm) {
+        if (updatePurchaseOrderComponent.purchaseOrderForm.invalid) {
+            this.notificationService.error(
+                'Erreur',
+                'Erreur d\'écriture dans le formulaire'
+            )
+            return;
+        }
+
+        try {
+            const purchaseOrders = updatePurchaseOrderComponent.purchaseOrderForm.getRawValue();
+            await firstValueFrom(this.purchaseOrdersService.patchPurchaseOrderPurchaseConditionsEndpoint(id, purchaseOrders))
+
+            this.notificationService.success('Success', 'Bon de commande modifié')
+        } catch (e) {
+            this.notificationService.error('Erreur', 'Erreur lors de la modification')
+        }
+    }
+
+    selectedPurchaseOrder: GetPurchaseOrderDto | null = null;
+    openEditModal(purchaseOrder: GetPurchaseOrderDto) {
+        this.selectedPurchaseOrder = { ...purchaseOrder };
+        this.modal().showModal();
+    }
+
+    async onModalOk(id: number, updatePurchaseOrderComponent: PurchaseOrderForm, modal: ModalNav) {
+        if (!this.selectedPurchaseOrder) return;
+
+        await this.edit(id, updatePurchaseOrderComponent);
+        updatePurchaseOrderComponent.purchaseOrderForm.reset();
+        modal.isVisible = false;
+        await this.fetchPurchaseOrder();
+    }
+
+    onModalCancel(modal: ModalNav) {
+        modal.isVisible = false;
+    }
+
+    protected readonly PurchaseOrderForm = PurchaseOrderForm;
 }
