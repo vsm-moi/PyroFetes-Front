@@ -37,5 +37,6 @@ export * from './patch-ware-house-product-quantity-dto';
 export * from './update-deliverer-dto';
 export * from './update-delivery-note-dto';
 export * from './update-product-dto';
+export * from './update-quotation-dto';
 export * from './update-supplier-dto';
 export * from './update-user-dto';

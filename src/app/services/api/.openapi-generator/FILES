@@ -59,6 +59,7 @@ model/patch-ware-house-product-quantity-dto.ts
 model/update-deliverer-dto.ts
 model/update-delivery-note-dto.ts
 model/update-product-dto.ts
+model/update-quotation-dto.ts
 model/update-supplier-dto.ts
 model/update-user-dto.ts
 param.ts
