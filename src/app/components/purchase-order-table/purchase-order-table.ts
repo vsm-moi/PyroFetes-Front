@@ -5,12 +5,16 @@ import {NzIconDirective} from "ng-zorro-antd/icon";
 import {NzTableComponent} from "ng-zorro-antd/table";
 import {PurchaseOrderForm} from "../purchase-order-form/purchase-order-form";
 import {ModalButton} from "../modal-button/modal-button";
-import {GetPurchaseOrderDto, GetQuotationDto, PurchaseordersService} from "../../services/api";
+import {
+    GetPurchaseOrderDto,
+    GetPurchaseProductDto,
+    PurchaseordersService,
+    PurchaseproductsService
+} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
 import {FileService} from "../../services/file.service";
-import {QuotationForm} from "../quotation-form/quotation-form";
-import {DelivererForm} from "../deliverer-form/deliverer-form";
+import {QuantityForm} from "../quantity-form/quantity-form";
 
 @Component({
   selector: 'app-purchase-order-table',
@@ -21,7 +25,7 @@ import {DelivererForm} from "../deliverer-form/deliverer-form";
         NzTableComponent,
         PurchaseOrderForm,
         ModalButton,
-        DelivererForm,
+        QuantityForm,
     ],
   templateUrl: './purchase-order-table.html',
   styleUrl: './purchase-order-table.css',
@@ -30,9 +34,11 @@ export class PurchaseOrderTable implements OnInit {
     private purchaseOrdersService = inject(PurchaseordersService);
     private notificationService = inject(NzNotificationService);
     private fileService = inject(FileService);
+    private purchaseProductService = inject(PurchaseproductsService)
     purchaseOrders = signal<GetPurchaseOrderDto[]>([]);
     purchaseOrdersLoading = signal<boolean>(false);
     modal = viewChild.required<ModalNav>('modalNav');
+    modalQuantity = viewChild.required<ModalNav>('modalQuantity');
 
     async ngOnInit() {
         await this.fetchPurchaseOrder();
@@ -111,6 +117,43 @@ export class PurchaseOrderTable implements OnInit {
         }
     }
 
+    async deleteProduct(productId: number, purchaseOrderId: number) {
+        this.purchaseOrdersLoading.set(true)
+        try {
+            await firstValueFrom(this.purchaseProductService.deletePurchaseProductEndpoint(productId, purchaseOrderId))
+            this.notificationService.success(
+                'Success',
+                'Suppression effectuée'
+            )
+        } catch (e) {
+            this.notificationService.error(
+                'Erreur',
+                'Impossible de supprimer la ligne'
+            )
+        }
+        this.purchaseOrdersLoading.set(false)
+        await this.fetchPurchaseOrder();
+    }
+
+    async editQuantity(productId: number, purchaseOrderId: number, updateQuantityComponent: QuantityForm) {
+        if (updateQuantityComponent.quantityForm.invalid) {
+            this.notificationService.error(
+                'Erreur',
+                'Erreur d\'écriture dans le formulaire'
+            )
+            return;
+        }
+
+        try {
+            const quantity = updateQuantityComponent.quantityForm.getRawValue();
+            await firstValueFrom(this.purchaseProductService.patchPurchaseProductQuantityEndpoint(productId, purchaseOrderId, quantity))
+
+            this.notificationService.success('Success', 'Quantité modifiée')
+        } catch (e) {
+            this.notificationService.error('Erreur', 'Erreur lors de la modification')
+        }
+    }
+
     selectedPurchaseOrder: GetPurchaseOrderDto | null = null;
     openEditModal(purchaseOrder: GetPurchaseOrderDto) {
         this.selectedPurchaseOrder = { ...purchaseOrder };
@@ -130,5 +173,18 @@ export class PurchaseOrderTable implements OnInit {
         modal.isVisible = false;
     }
 
-    protected readonly PurchaseOrderForm = PurchaseOrderForm;
+    selectedQuantity: GetPurchaseProductDto | null = null;
+    openEditQuantityModal(quantity: GetPurchaseProductDto) {
+        this.selectedQuantity = { ...quantity };
+        this.modalQuantity().showModal();
+    }
+
+    async onModalQuantityOk(productId: number, purchaseOrderId: number, updateQuantityComponent: QuantityForm, modal: ModalNav) {
+        if (!this.selectedQuantity) return;
+
+        await this.editQuantity(productId, purchaseOrderId, updateQuantityComponent);
+        updateQuantityComponent.quantityForm.reset();
+        modal.isVisible = false;
+        await this.fetchPurchaseOrder();
+    }
 }

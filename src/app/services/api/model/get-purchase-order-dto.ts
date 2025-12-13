@@ -13,6 +13,6 @@ import { GetPurchaseProductDto } from './get-purchase-product-dto';
 export interface GetPurchaseOrderDto { 
     id?: number;
     purchaseConditions?: string | null;
-    getPurchaseProductDto?: Array<GetPurchaseProductDto> | null;
+    products?: Array<GetPurchaseProductDto> | null;
 }
 

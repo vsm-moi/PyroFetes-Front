@@ -32,7 +32,7 @@
                                 </tr>
                                 </thead>
                                 <tbody class="text-center">
-                                    @for (product of purchaseOrder.getPurchaseProductDto; track product.productId) {
+                                    @for (product of purchaseOrder.products; track product.productId) {
                                         <tr>
                                             <td>{{product.productName}}</td>
                                             <td>{{product.productReferences}}</td>
@@ -40,9 +40,9 @@
                                             <td>{{product.quantity}}</td>
                                             <td>
                                                 <div style="justify-content: center; display: flex">
-                                                    <div>
-                                                        <nz-icon nzType="delete" nzTheme="outline" class="cursor-pointer text-red-700"/>
-                                                    </div>
+                                                    <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditQuantityModal(product)"></nz-icon>
+                                                    <nz-divider nzType="vertical"></nz-divider>
+                                                    <nz-icon nzType="delete" nzTheme="outline" class="cursor-pointer text-red-700" (click)="deleteProduct(product.productId, purchaseOrder.id)"/>
                                                 </div>
                                             </td>
                                         </tr>
@@ -54,7 +54,7 @@
                 </td>
                 <td>
                     <div style="justify-content: center; display: flex">
-                        <nz-icon nzType="plus-circle" nzTheme="outline" (click)="delete(purchaseOrder.id)" class="cursor-pointer text-green-700"/>
+                        <nz-icon nzType="plus-circle" nzTheme="outline" class="cursor-pointer text-green-700"/>
                         <nz-divider nzType="vertical"></nz-divider>
                         <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditModal(purchaseOrder)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
@@ -73,5 +73,11 @@
 <div class="hidden">
     <app-modal-nav #modalNav nameIcon="edit" [name]="'Modification des conditions de vente'" (ok)="onModalOk(selectedPurchaseOrder.id, purchaseOrderForm, modalNav)" (cancel)="onModalCancel(modalNav)">
         <app-purchase-order-form #purchaseOrderForm [purchaseOrder]="selectedPurchaseOrder"></app-purchase-order-form>
+    </app-modal-nav>
+</div>
+
+<div class="hidden">
+    <app-modal-nav #modalQuantity nameIcon="edit" [name]="'Modification de la quantité'" (ok)="onModalQuantityOk(selectedQuantity.productId, selectedQuantity.purchaseOrderId, quantityForm, modalQuantity)" (cancel)="onModalCancel(modalQuantity)">
+        <app-quantity-form #quantityForm [quantity]="selectedQuantity"></app-quantity-form>
     </app-modal-nav>
 </div>

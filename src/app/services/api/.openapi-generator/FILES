@@ -23,6 +23,8 @@ model/connect-user-dto.ts
 model/create-deliverer-dto.ts
 model/create-delivery-note-dto.ts
 model/create-price-dto.ts
+model/create-purchase-order-dto.ts
+model/create-purchase-order-product-dto.ts
 model/create-purchase-product-dto.ts
 model/create-quotation-product-dto.ts
 model/create-setting-dto.ts

@@ -2,6 +2,8 @@ export * from './connect-user-dto';
 export * from './create-deliverer-dto';
 export * from './create-delivery-note-dto';
 export * from './create-price-dto';
+export * from './create-purchase-order-dto';
+export * from './create-purchase-order-product-dto';
 export * from './create-purchase-product-dto';
 export * from './create-quotation-product-dto';
 export * from './create-setting-dto';
