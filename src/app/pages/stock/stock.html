@@ -1,10 +1,17 @@
 <div class="flex mt-2">
     @if (hasSelection) {
-        <app-modal-button #modalButton type="default" name="Créer un bon de commande" size="35%" class="ml-4">
-            <app-purchase-order-form #purchaseOrderForm></app-purchase-order-form>
+        <app-modal-button #modalButtonPurchaseOrder
+                          (click)="openPurchaseOrderForm()"
+                          (ok)="onModalOk()"
+                          (cancel)="onModalCancel()"
+                          type="default"
+                          name="Créer un bon de commande"
+                          size="35%"
+                          class="ml-4">
+            <app-create-purchaseorder-form #purchaseOrderForm></app-create-purchaseorder-form>
         </app-modal-button>
 
-        <app-modal-button #modalButton type="default" name="Créer un devis" size="35%" class="ml-4" (click)="test()">
+        <app-modal-button #modalButtonQuotation type="default" name="Créer un devis" size="35%" class="ml-4" (click)="test()">
             <app-quotation-form #quotationForm></app-quotation-form>
         </app-modal-button>
     }
