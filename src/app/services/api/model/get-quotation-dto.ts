@@ -14,6 +14,6 @@ export interface GetQuotationDto {
     id?: number;
     message?: string | null;
     conditionsSale?: string | null;
-    getQuotationProductDto?: Array<GetQuotationProductDto> | null;
+    products?: Array<GetQuotationProductDto> | null;
 }
 

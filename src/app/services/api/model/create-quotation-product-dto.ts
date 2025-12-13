@@ -19,7 +19,7 @@ export interface CreateQuotationProductDto {
     productName?: string | null;
     productDuration?: number;
     productCaliber?: number;
-    productApprovalNumber?: number;
+    productApprovalNumber?: string | null;
     productWeight?: number;
     productNec?: number;
     productImage?: string | null;

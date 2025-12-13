@@ -85,7 +85,6 @@ export class PurchaseOrderTable implements OnInit {
             );
             this.fileService.downloadBlob(pdf)
         } catch (e) {
-            console.error(e);
             this.notificationService.error(
                 'Erreur',
                 'Impossible de générer un PDF'
