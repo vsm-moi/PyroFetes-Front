@@ -63,8 +63,8 @@ export class DelivereryNoteForm implements OnInit {
                 this.deliveryNoteForm.patchValue({
                     trackingNumber: this.deliveryNote().trackingNumber,
                     expeditionDate: this.deliveryNote().expeditionDate,
-                    realDeliveryDate: this.deliveryNote().expeditionDate,
-                    estimatedDate: this.deliveryNote().expeditionDate,
+                    realDeliveryDate: this.deliveryNote().realDeliveryDate,
+                    estimatedDate: this.deliveryNote().estimateDeliveryDate,
                     delivererId: this.deliveryNote().delivererId
                 });
             }

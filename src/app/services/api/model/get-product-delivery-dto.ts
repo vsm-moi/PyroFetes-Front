@@ -11,11 +11,11 @@
 
 export interface GetProductDeliveryDto { 
     productId?: number;
-    productReference?: number;
+    productReference?: string | null;
     productName?: string | null;
     productDuration?: number;
     productCaliber?: number;
-    productApprovalNumber?: number;
+    productApprovalNumber?: string | null;
     productWeight?: number;
     productNec?: number;
     productImage?: string | null;

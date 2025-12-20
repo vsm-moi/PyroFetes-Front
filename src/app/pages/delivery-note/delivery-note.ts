@@ -8,8 +8,6 @@ import {Search} from "../../components/search/search";
   selector: 'app-delivery-note',
     imports: [
         DelivereryNoteTable,
-        ModalButton,
-        DelivereryNoteForm,
         Search
     ],
   templateUrl: './delivery-note.html',
