@@ -1,16 +1,21 @@
-<form nz-form nzLayout="horizontal" [formGroup]="settingForm" (ngSubmit)="submitForm()">
+<form nz-form nzLayout="horizontal" [formGroup]="settingForm">
 
     <!-- Logo -->
     <div class="row">
         <div class="row-left">
-            <img [src]="setting.logo" alt="logo">
+            @if (settings().logo) {
+                <img [src]="'data:image/jpeg;base64,' + settings().logo" alt=""/>
+            } @else {
+                <img [src]="setting.logo" alt="logo">
+            }
         </div>
 
         <div class="row-right">
             <nz-form-item>
                 <nz-form-label nzSpan="9">Logo</nz-form-label>
-                <nz-form-control nzSpan="25">
-                    <input nz-input type="file" formControlName="logo"/>
+                <nz-form-control nzErrorTip="Ce champ est requis">
+                    <input #fileInputLogo nz-input type="file" placeholder="Déposer"
+                           (change)="onFileChange('logo', fileInputLogo.files)">
                 </nz-form-control>
             </nz-form-item>
         </div>
@@ -19,17 +24,21 @@
     <!-- Signature -->
     <div class="row">
         <div class="row-left">
-            <img [src]="setting.signature" alt="logo">
+            @if (settings().electronicSignature) {
+                <img [src]="'data:image/jpeg;base64,' + settings().electronicSignature" alt=""/>
+            } @else {
+                <img [src]="setting.electronicSignature" alt="logo">
+            }
         </div>
 
         <div class="row-right">
             <nz-form-item>
                 <nz-form-label nzSpan="9">Signature</nz-form-label>
-                <nz-form-control nzSpan="25">
-                    <input nz-input type="file" formControlName="signature"/>
+                <nz-form-control nzErrorTip="Ce champ est requis">
+                    <input #fileInputSignature nz-input type="file" placeholder="Déposer"
+                           (change)="onFileChange('electronicSignature', fileInputSignature.files)">
                 </nz-form-control>
             </nz-form-item>
         </div>
     </div>
-
 </form>

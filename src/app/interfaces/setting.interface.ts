@@ -1,4 +1,4 @@
 export interface SettingInfo {
     logo: string;
-    signature: string;
+    electronicSignature: string;
 }
