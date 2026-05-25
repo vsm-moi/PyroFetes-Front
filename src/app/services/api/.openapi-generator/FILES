@@ -1,4 +1,5 @@
 .gitignore
+.openapi-generator-ignore
 README.md
 api.base.service.ts
 api.module.ts
@@ -8,8 +9,6 @@ api/deliverynotes.service.ts
 api/prices.service.ts
 api/products.service.ts
 api/purchaseorders.service.ts
-api/purchaseproducts.service.ts
-api/quotationproducts.service.ts
 api/quotations.service.ts
 api/settings.service.ts
 api/suppliers.service.ts
@@ -19,6 +18,7 @@ configuration.ts
 encoder.ts
 git_push.sh
 index.ts
+model/add-quotation-product-dto.ts
 model/connect-user-dto.ts
 model/create-deliverer-dto.ts
 model/create-delivery-note-dto.ts
@@ -28,7 +28,6 @@ model/create-purchase-order-dto.ts
 model/create-purchase-order-product-dto.ts
 model/create-purchase-product-dto.ts
 model/create-quotation-dto.ts
-model/create-quotation-product-dto.ts
 model/create-setting-dto.ts
 model/create-supplier-dto.ts
 model/create-user-dto.ts
@@ -54,6 +53,7 @@ model/patch-product-minimal-stock-dto.ts
 model/patch-purchase-order-purchase-conditions-dto.ts
 model/patch-purchase-product-quantity-dto.ts
 model/patch-quotation-conditions-sale-dto.ts
+model/patch-quotation-message-dto.ts
 model/patch-quotation-product-quantity-dto.ts
 model/patch-setting-electronic-signature-dto.ts
 model/patch-setting-logo-dto.ts

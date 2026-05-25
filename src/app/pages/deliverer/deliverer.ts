@@ -8,15 +8,15 @@ import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
 
 @Component({
-  selector: 'app-deliverer',
+    selector: 'app-deliverer',
     imports: [
         ModalButton,
         DelivererTable,
         DelivererForm,
         Search
     ],
-  templateUrl: './deliverer.html',
-  styleUrl: './deliverer.css',
+    templateUrl: './deliverer.html',
+    styleUrl: './deliverer.css',
 })
 export class Deliverer {
     modal = viewChild.required<ModalButton>('modalButton');
@@ -37,8 +37,7 @@ export class Deliverer {
     }
 
     async addDeliverer() {
-        if (this.createDeliverer().delivererForm.invalid)
-        {
+        if (this.createDeliverer().delivererForm.invalid) {
             this.notificationService.error(
                 'Erreur',
                 'Erreur d\'écriture dans le formulaire'

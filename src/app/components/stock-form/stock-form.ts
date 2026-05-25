@@ -7,7 +7,7 @@ import {NzFlexDirective} from "ng-zorro-antd/flex";
 import {GetProductDto} from "../../services/api";
 
 @Component({
-  selector: 'app-stock-form',
+    selector: 'app-stock-form',
     imports: [
         NzFormItemComponent,
         NzFormLabelComponent,
@@ -18,8 +18,8 @@ import {GetProductDto} from "../../services/api";
         ReactiveFormsModule,
         NzFlexDirective
     ],
-  templateUrl: './stock-form.html',
-  styleUrl: './stock-form.css',
+    templateUrl: './stock-form.html',
+    styleUrl: './stock-form.css',
 })
 export class StockForm {
     stockForm = new FormGroup({
@@ -27,7 +27,8 @@ export class StockForm {
         minimalQuantity: new FormControl<number>(null, [Validators.required])
     })
 
-    product= input<GetProductDto>();
+    product = input<GetProductDto>();
+
     constructor() {
         effect(() => {
             if (this.product()) {

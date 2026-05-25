@@ -1,34 +1,38 @@
-<nz-table  [nzData]="deliveryNotes()"
-           class="mr-7"
-           [nzFrontPagination]="false"
-           [nzLoading]="deliveryNotesLoading()">
+<nz-table [nzData]="deliveryNotes()"
+          class="mr-7"
+          [nzFrontPagination]="false"
+          [nzLoading]="deliveryNotesLoading()">
     <thead>
-        <tr class="text-center">
-            <th>Numéro de livraison</th>
-            <th>Transporteur</th>
-            <th>Date d'expédition</th>
-            <th>Date de livraison estimée</th>
-            <th>Date de livraison réelle</th>
-            <th>Action</th>
-        </tr>
-    </thead >
+    <tr class="text-center">
+        <th>Numéro de livraison</th>
+        <th>Transporteur</th>
+        <th>Date d'expédition</th>
+        <th>Date de livraison estimée</th>
+        <th>Date de livraison réelle</th>
+        <th>Action</th>
+    </tr>
+    </thead>
     <tbody class="text-center">
         @for (deliveryNote of deliveryNotes(); track deliveryNote.id) {
             <tr>
-                <td>{{deliveryNote.trackingNumber}}</td>
-                <td>{{deliveryNote.delivererTransporter}}</td>
-                <td>{{deliveryNote.expeditionDate | date: 'dd/MM/yyyy'}}</td>
-                <td>{{deliveryNote.estimateDeliveryDate | date: 'dd/MM/yyyy'}}</td>
-                <td>{{deliveryNote.realDeliveryDate | date: 'dd/MM/yyyy'}}</td>
+                <td>{{ deliveryNote.trackingNumber }}</td>
+                <td>{{ deliveryNote.delivererTransporter }}</td>
+                <td>{{ deliveryNote.expeditionDate | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ deliveryNote.estimateDeliveryDate | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ deliveryNote.realDeliveryDate | date: 'dd/MM/yyyy' }}</td>
                 <td>
                     <div style="justify-content: center; display: flex">
-                        <nz-icon nzType="check" nzTheme="outline" (click)="validate(deliveryNote.id)" class="cursor-pointer text-green-700"/>
+                        <nz-icon nzType="check" nzTheme="outline" (click)="validate(deliveryNote.id)"
+                                 class="cursor-pointer text-green-700"/>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditModal(deliveryNote)"></nz-icon>
+                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
+                                 (click)="openEditModal(deliveryNote)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="delete" nzTheme="outline" (click)="delete(deliveryNote.id)" class="cursor-pointer text-red-700"/>
+                        <nz-icon nzType="delete" nzTheme="outline" (click)="delete(deliveryNote.id)"
+                                 class="cursor-pointer text-red-700"/>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="export" nzTheme="outline" (click)="export(deliveryNote.id)" class="cursor-pointer text-green-700"/>
+                        <nz-icon nzType="export" nzTheme="outline" (click)="export(deliveryNote.id)"
+                                 class="cursor-pointer text-green-700"/>
                     </div>
                 </td>
             </tr>
@@ -37,7 +41,9 @@
 </nz-table>
 
 <div class="hidden">
-    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modifier un bon de livraison'" (ok)="onModalOk(selectedDeliveryNote.id, deliveryNoteForm, modalNav)" (cancel)="onModalCancel(modalNav)">
+    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modifier un bon de livraison'"
+                   (ok)="onModalOk(selectedDeliveryNote.id, deliveryNoteForm, modalNav)"
+                   (cancel)="onModalCancel(modalNav)">
         <app-deliverery-note-form #deliveryNoteForm [deliveryNote]="selectedDeliveryNote"></app-deliverery-note-form>
     </app-modal-nav>
 </div>

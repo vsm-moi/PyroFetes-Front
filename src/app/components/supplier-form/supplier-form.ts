@@ -33,7 +33,8 @@ export class SupplierForm {
 
     })
 
-    supplier= input<GetSupplierDto>();
+    supplier = input<GetSupplierDto>();
+
     constructor() {
         effect(() => {
             if (this.supplier()) {

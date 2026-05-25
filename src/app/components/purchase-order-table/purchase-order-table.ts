@@ -21,7 +21,7 @@ import {QuantityForm} from "../quantity-form/quantity-form";
 import {PurchaseOrder} from "../../pages/purchase-order/purchase-order";
 
 @Component({
-  selector: 'app-purchase-order-table',
+    selector: 'app-purchase-order-table',
     imports: [
         ModalNav,
         NzDividerComponent,
@@ -31,8 +31,8 @@ import {PurchaseOrder} from "../../pages/purchase-order/purchase-order";
         ModalButton,
         QuantityForm,
     ],
-  templateUrl: './purchase-order-table.html',
-  styleUrl: './purchase-order-table.css',
+    templateUrl: './purchase-order-table.html',
+    styleUrl: './purchase-order-table.css',
 })
 export class PurchaseOrderTable implements OnInit {
     private purchaseOrdersService = inject(PurchaseordersService);
@@ -64,7 +64,7 @@ export class PurchaseOrderTable implements OnInit {
         this.purchaseOrdersLoading.set(false)
     }
 
-    async delete(purchaseOrderId:number) {
+    async delete(purchaseOrderId: number) {
         this.purchaseOrdersLoading.set(true)
         try {
             await firstValueFrom(this.purchaseOrdersService.deletePurchaseOrderEndpoint(purchaseOrderId))
@@ -82,7 +82,7 @@ export class PurchaseOrderTable implements OnInit {
         await this.fetchPurchaseOrder();
     }
 
-    async export(purchaseOrderId: number){
+    async export(purchaseOrderId: number) {
         this.purchaseOrdersLoading.set(true)
         try {
             const pdf = await firstValueFrom(
@@ -119,7 +119,7 @@ export class PurchaseOrderTable implements OnInit {
 
             const productQuantities: Record<number, number> = {};
             purchaseOrder.products?.forEach(p => {
-                if(p.productId != null && p.quantity != null) {
+                if (p.productId != null && p.quantity != null) {
                     productQuantities[p.productId] = p.quantity;
                 }
             });
@@ -199,8 +199,9 @@ export class PurchaseOrderTable implements OnInit {
     }
 
     selectedPurchaseOrder: GetPurchaseOrderDto | null = null;
+
     openEditModal(purchaseOrder: GetPurchaseOrderDto) {
-        this.selectedPurchaseOrder = { ...purchaseOrder };
+        this.selectedPurchaseOrder = {...purchaseOrder};
         this.modal().showModal();
     }
 
@@ -218,8 +219,9 @@ export class PurchaseOrderTable implements OnInit {
     }
 
     selectedQuantity: GetPurchaseProductDto | null = null;
+
     openEditQuantityModal(quantity: GetPurchaseProductDto) {
-        this.selectedQuantity = { ...quantity };
+        this.selectedQuantity = {...quantity};
         this.modalQuantity().showModal();
     }
 

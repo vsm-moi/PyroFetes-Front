@@ -61,6 +61,7 @@ export class StockTable implements OnInit {
     applySearch(query: string) {
         this.searchQuery.set(query);
     }
+
     get hasSelection(): boolean {
         return this.setOfCheckedId.size > 0;
     }
@@ -122,7 +123,7 @@ export class StockTable implements OnInit {
             const products = await firstValueFrom(this.productsService.getAllProductsEndpoint());
 
             // transforme chaque produit en ProductWithQuantity
-            const productsWithQuantity: ProductWithQuantity[] = products.map(p => ({ ...p }));
+            const productsWithQuantity: ProductWithQuantity[] = products.map(p => ({...p}));
 
             this.products.set(productsWithQuantity);
 
@@ -140,7 +141,7 @@ export class StockTable implements OnInit {
         this.productsLoading.set(false);
     }
 
-    async delete(productId:number) {
+    async delete(productId: number) {
         try {
             await firstValueFrom(this.productsService.deleteProductEndpoint(productId))
             this.notificationService.success(
@@ -184,8 +185,9 @@ export class StockTable implements OnInit {
     }
 
     selectedProduct: GetProductDto | null = null;
+
     openEditModal(product: GetProductDto) {
-        this.selectedProduct = { ...product};
+        this.selectedProduct = {...product};
         this.modal().showModal();
     }
 

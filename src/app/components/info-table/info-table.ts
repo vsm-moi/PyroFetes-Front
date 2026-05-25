@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 
 interface PurchaseOrder {
     id: number;
@@ -12,30 +12,30 @@ interface PurchaseOrder {
 })
 export class InfoTable {
     docs: PurchaseOrder[] = [
-        { id: 1, name: 'Bon de commande'},
-        { id: 2, name: 'Bon de commande'},
-        { id: 3, name: 'Bon de commande'},
-        { id: 1, name: 'Bon de commande'},
-        { id: 2, name: 'Bon de commande'},
-        { id: 3, name: 'Bon de commande'},
-        { id: 1, name: 'Bon de commande'},
-        { id: 2, name: 'Bon de commande'},
-        { id: 3, name: 'Bon de commande'},
-        { id: 1, name: 'Bon de commande'},
-        { id: 2, name: 'Bon de commande'},
-        { id: 3, name: 'Bon de commande'},
-        { id: 1, name: 'Bon de commande'},
-        { id: 2, name: 'Bon de commande'},
-        { id: 3, name: 'Bon de commande'},
-        { id: 1, name: 'Bon de commande'},
-        { id: 2, name: 'Bon de commande'},
-        { id: 3, name: 'Bon de commande'},
-        { id: 1, name: 'Bon de commande'},
-        { id: 2, name: 'Bon de commande'},
-        { id: 3, name: 'Bon de commande'},
-        { id: 1, name: 'Bon de commande'},
-        { id: 2, name: 'Bon de commande'},
-        { id: 3, name: 'Bon de commande'},
+        {id: 1, name: 'Bon de commande'},
+        {id: 2, name: 'Bon de commande'},
+        {id: 3, name: 'Bon de commande'},
+        {id: 1, name: 'Bon de commande'},
+        {id: 2, name: 'Bon de commande'},
+        {id: 3, name: 'Bon de commande'},
+        {id: 1, name: 'Bon de commande'},
+        {id: 2, name: 'Bon de commande'},
+        {id: 3, name: 'Bon de commande'},
+        {id: 1, name: 'Bon de commande'},
+        {id: 2, name: 'Bon de commande'},
+        {id: 3, name: 'Bon de commande'},
+        {id: 1, name: 'Bon de commande'},
+        {id: 2, name: 'Bon de commande'},
+        {id: 3, name: 'Bon de commande'},
+        {id: 1, name: 'Bon de commande'},
+        {id: 2, name: 'Bon de commande'},
+        {id: 3, name: 'Bon de commande'},
+        {id: 1, name: 'Bon de commande'},
+        {id: 2, name: 'Bon de commande'},
+        {id: 3, name: 'Bon de commande'},
+        {id: 1, name: 'Bon de commande'},
+        {id: 2, name: 'Bon de commande'},
+        {id: 3, name: 'Bon de commande'},
     ];
 
     purchaseOrder(): PurchaseOrder[] {

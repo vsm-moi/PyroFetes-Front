@@ -96,12 +96,12 @@ export class SupplierTable implements OnInit {
     }
 
     openEditModal(supplier: GetSupplierDto) {
-        this.selectedSupplier = { ...supplier };
+        this.selectedSupplier = {...supplier};
         this.supplierModal().showModal();
     }
 
     openEditProductModal(product: GetPriceDto, supplierId: number) {
-        this.selectedProduct = { ...product };
+        this.selectedProduct = {...product};
         this.selectedProductSupplierId = supplierId;
         this.productModal().showModal();
     }

@@ -11,13 +11,13 @@
         <th>Produit</th>
         <th>Action</th>
     </tr>
-    </thead >
+    </thead>
     <tbody class="text-center">
         @for (quotation of quotations(); track quotation.id) {
             <tr>
-                <td>{{quotation.id}}</td>
-                <td>{{quotation.message}}</td>
-                <td>{{quotation.conditionsSale}}</td>
+                <td>{{ quotation.id }}</td>
+                <td>{{ quotation.message }}</td>
+                <td>{{ quotation.conditionsSale }}</td>
                 <td>
                     <app-modal-button type="link" name="Voir les produits" size="45%">
                         <div style="max-height: 400px; overflow-y: auto;">
@@ -40,9 +40,12 @@
                                             <td>{{ product.quantity }}</td>
                                             <td>
                                                 <div style="justify-content: center; display: flex">
-                                                    <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditQuantityModal(product)"></nz-icon>
+                                                    <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
+                                                             (click)="openEditQuantityModal(product)"></nz-icon>
                                                     <nz-divider nzType="vertical"></nz-divider>
-                                                    <nz-icon nzType="delete" nzTheme="outline" class="cursor-pointer text-red-700" (click)="deleteProduct(product.productId, quotation.id)"/>
+                                                    <nz-icon nzType="delete" nzTheme="outline"
+                                                             class="cursor-pointer text-red-700"
+                                                             (click)="deleteProduct(product.productId, quotation.id)"/>
                                                 </div>
                                             </td>
                                         </tr>
@@ -54,13 +57,16 @@
                 </td>
                 <td>
                     <div style="justify-content: center; display: flex">
-                        <nz-icon nzType="plus-circle" nzTheme="outline" class="cursor-pointer text-green-700" />
+                        <nz-icon nzType="plus-circle" nzTheme="outline" class="cursor-pointer text-green-700"/>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditModal(quotation)"></nz-icon>
+                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
+                                 (click)="openEditModal(quotation)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="delete" nzTheme="outline" class="cursor-pointer text-red-700" (click)="delete(quotation.id)"/>
+                        <nz-icon nzType="delete" nzTheme="outline" class="cursor-pointer text-red-700"
+                                 (click)="delete(quotation.id)"/>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="export" (click)="export(quotation.id)" nzTheme="outline" class="cursor-pointer text-green-700"/>
+                        <nz-icon nzType="export" (click)="export(quotation.id)" nzTheme="outline"
+                                 class="cursor-pointer text-green-700"/>
                     </div>
                 </td>
             </tr>
@@ -69,13 +75,16 @@
 </nz-table>
 
 <div class="hidden">
-    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modification du devis'" (ok)="onModalOk(selectedQuotation.id, quotationForm, modalNav)" (cancel)="onModalCancel(modalNav)">
+    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modification du devis'"
+                   (ok)="onModalOk(selectedQuotation.id, quotationForm, modalNav)" (cancel)="onModalCancel(modalNav)">
         <app-quotation-form #quotationForm [quotation]="selectedQuotation"></app-quotation-form>
     </app-modal-nav>
 </div>
 
 <div class="hidden">
-    <app-modal-nav #modalQuantity nameIcon="edit" [name]="'Modification de la quantité'" (ok)="onModalQuantityOk(selectedQuantity.productId, selectedQuantity.quotationId, quantityForm, modalQuantity)" (cancel)="onModalCancel(modalQuantity)">
+    <app-modal-nav #modalQuantity nameIcon="edit" [name]="'Modification de la quantité'"
+                   (ok)="onModalQuantityOk(selectedQuantity.productId, selectedQuantity.quotationId, quantityForm, modalQuantity)"
+                   (cancel)="onModalCancel(modalQuantity)">
         <app-quantity-form #quantityForm [quantity]="selectedQuantity"></app-quantity-form>
     </app-modal-nav>
 </div>

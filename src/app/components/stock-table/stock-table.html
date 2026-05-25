@@ -1,8 +1,8 @@
 <nz-table
-    [nzData]="filteredProducts()"
-    [nzFrontPagination]="false"
-    [nzLoading]="productsLoading()"
-    (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
+        [nzData]="filteredProducts()"
+        [nzFrontPagination]="false"
+        [nzLoading]="productsLoading()"
+        (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
 >
     <thead>
     <tr class="text-center">
@@ -47,9 +47,11 @@
                 <td>{{ product.minimalQuantity }}</td>
                 <td>
                     <div style="justify-content: center; display: flex">
-                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditModal(product)"></nz-icon>
+                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
+                                 (click)="openEditModal(product)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="delete" nzTheme="outline" (click)="delete(product.id)" class="text-red-600 cursor-pointer"></nz-icon>
+                        <nz-icon nzType="delete" nzTheme="outline" (click)="delete(product.id)"
+                                 class="text-red-600 cursor-pointer"></nz-icon>
                     </div>
                 </td>
             </tr>
@@ -58,7 +60,8 @@
 </nz-table>
 
 <div class="hidden">
-    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modifier'" (ok)="onModalOk(selectedProduct.id, stockForm, modalNav)" (cancel)="onModalCancel(modalNav)">
+    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modifier'"
+                   (ok)="onModalOk(selectedProduct.id, stockForm, modalNav)" (cancel)="onModalCancel(modalNav)">
         <app-stock-form #stockForm [product]="selectedProduct"></app-stock-form>
     </app-modal-nav>
 </div>

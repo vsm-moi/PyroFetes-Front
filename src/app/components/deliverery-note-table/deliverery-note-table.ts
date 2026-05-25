@@ -12,7 +12,7 @@ import {format} from "date-fns";
 import {FileService} from "../../services/file.service";
 
 @Component({
-  selector: 'app-deliverery-note-table',
+    selector: 'app-deliverery-note-table',
     imports: [
         ModalNav,
         NzDividerComponent,
@@ -21,8 +21,8 @@ import {FileService} from "../../services/file.service";
         DelivereryNoteForm,
         DatePipe,
     ],
-  templateUrl: './deliverery-note-table.html',
-  styleUrl: './deliverery-note-table.css',
+    templateUrl: './deliverery-note-table.html',
+    styleUrl: './deliverery-note-table.css',
 })
 export class DelivereryNoteTable implements OnInit {
     private deliveryNotesService = inject(DeliverynotesService);
@@ -50,7 +50,7 @@ export class DelivereryNoteTable implements OnInit {
         this.deliveryNotesLoading.set(false)
     }
 
-    async delete(deliveryNote:number) {
+    async delete(deliveryNote: number) {
         this.deliveryNotesLoading.set(true)
         try {
             await firstValueFrom(this.deliveryNotesService.deleteDeliveryNoteEndpoint(deliveryNote));
@@ -68,7 +68,7 @@ export class DelivereryNoteTable implements OnInit {
         await this.fetchDeliveryNotes();
     }
 
-    async validate(deliveryNote:number) {
+    async validate(deliveryNote: number) {
         this.deliveryNotesLoading.set(true)
         try {
             const PatchRealDate = {
@@ -156,8 +156,9 @@ export class DelivereryNoteTable implements OnInit {
     }
 
     selectedDeliveryNote: GetDeliveryNoteDto | null = null;
+
     openEditModal(deliveryNote: GetDeliveryNoteDto) {
-        this.selectedDeliveryNote = { ...deliveryNote };
+        this.selectedDeliveryNote = {...deliveryNote};
         this.modal().showModal();
     }
 

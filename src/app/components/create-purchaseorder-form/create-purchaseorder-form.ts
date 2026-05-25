@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 import {FormBuilder, FormGroup, FormArray, Validators, ReactiveFormsModule, FormControl} from '@angular/forms';
-import { GetProductDto } from '../../services/api';
+import {GetProductDto} from '../../services/api';
 import {NzTableComponent} from "ng-zorro-antd/table";
 import {NzInputNumberComponent} from "ng-zorro-antd/input-number";
 import {NzColDirective} from "ng-zorro-antd/grid";

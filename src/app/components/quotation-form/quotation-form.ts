@@ -27,7 +27,8 @@ export class QuotationForm {
         conditionsSale: new FormControl<string>(null, [Validators.required]),
     })
 
-    quotation= input<GetQuotationDto>();
+    quotation = input<GetQuotationDto>();
+
     constructor() {
         effect(() => {
             if (this.quotation()) {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 import {FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators} from "@angular/forms";
 import {NzColDirective} from "ng-zorro-antd/grid";
 import {NzFlexDirective} from "ng-zorro-antd/flex";
@@ -6,7 +6,7 @@ import {NzFormControlComponent, NzFormDirective, NzFormItemComponent, NzFormLabe
 import {NzInputDirective} from "ng-zorro-antd/input";
 
 @Component({
-  selector: 'app-product-form',
+    selector: 'app-product-form',
     imports: [
         FormsModule,
         NzColDirective,
@@ -18,8 +18,8 @@ import {NzInputDirective} from "ng-zorro-antd/input";
         NzInputDirective,
         ReactiveFormsModule
     ],
-  templateUrl: './product-form.html',
-  styleUrl: './product-form.css',
+    templateUrl: './product-form.html',
+    styleUrl: './product-form.css',
 })
 export class ProductForm {
     productForm: FormGroup = new FormGroup({

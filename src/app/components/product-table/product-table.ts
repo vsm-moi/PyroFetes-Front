@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 
 @Component({
-  selector: 'app-product-table',
-  imports: [],
-  templateUrl: './product-table.html',
-  styleUrl: './product-table.css',
+    selector: 'app-product-table',
+    imports: [],
+    templateUrl: './product-table.html',
+    styleUrl: './product-table.css',
 })
-export class ProductTable {}
+export class ProductTable {
+}

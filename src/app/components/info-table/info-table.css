@@ -26,10 +26,9 @@
     gap: 16px;
     padding: 30px 15px;
     border-radius: 20px;
-    box-shadow:
-            0 4px 8px rgba(0, 0, 0, 0.06),
-            0 8px 20px rgba(0, 0, 0, 0.08),
-            0 16px 40px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06),
+    0 8px 20px rgba(0, 0, 0, 0.08),
+    0 16px 40px rgba(0, 0, 0, 0.06);
     max-height: 390px;
     overflow-y: auto;
 }
@@ -46,14 +45,14 @@
     background: #ffffff;
     border-radius: 14px;
     cursor: pointer;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
     transition: all 0.2s ease;
     text-align: center;
 }
 
 .content > div:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
 }
 
 .content img {

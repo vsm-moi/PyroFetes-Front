@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 import {
     FormArray,
     FormBuilder,
@@ -17,7 +17,7 @@ import {NzTableComponent} from "ng-zorro-antd/table";
 import {GetProductDto} from "../../services/api";
 
 @Component({
-  selector: 'app-create-quotation-form',
+    selector: 'app-create-quotation-form',
     imports: [
         FormsModule,
         NzColDirective,
@@ -30,8 +30,8 @@ import {GetProductDto} from "../../services/api";
         NzTableComponent,
         ReactiveFormsModule
     ],
-  templateUrl: './create-quotation-form.html',
-  styleUrl: './create-quotation-form.css',
+    templateUrl: './create-quotation-form.html',
+    styleUrl: './create-quotation-form.css',
 })
 export class CreateQuotationForm {
     createQuotationForm: FormGroup

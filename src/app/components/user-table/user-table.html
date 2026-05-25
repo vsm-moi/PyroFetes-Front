@@ -2,7 +2,7 @@
           [nzLoading]="usersLoading()"
           [nzFrontPagination]="false"
           class="mr-7">
-<thead>
+    <thead>
     <tr class="text-center">
         <th>Prénom</th>
         <th>Email</th>
@@ -13,15 +13,17 @@
     <tbody class="text-center">
         @for (user of users(); track user.id) {
             <tr>
-                <td>{{user.name}}</td>
-                <td>{{user.email}}</td>
-                <td>{{user.fonction}}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.fonction }}</td>
                 <td>
                     <div style="justify-content: center; display: flex">
-                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer" (click)="openEditModal(user)"></nz-icon>
+                        <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
+                                 (click)="openEditModal(user)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
                         <div>
-                            <nz-icon nzType="delete" nzTheme="outline" (click)="delete(user.id)" class="cursor-pointer text-red-700"/>
+                            <nz-icon nzType="delete" nzTheme="outline" (click)="delete(user.id)"
+                                     class="cursor-pointer text-red-700"/>
                         </div>
                     </div>
                 </td>
@@ -31,7 +33,8 @@
 </nz-table>
 
 <div class="hidden">
-    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modifier'" (ok)="onModalOk(selectedUser.id, updateUser, modalNav)" (cancel)="onModalCancel(modalNav)">
+    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modifier'" (ok)="onModalOk(selectedUser.id, updateUser, modalNav)"
+                   (cancel)="onModalCancel(modalNav)">
         <app-profil-form #updateUser [user]="selectedUser"></app-profil-form>
     </app-modal-nav>
 </div>

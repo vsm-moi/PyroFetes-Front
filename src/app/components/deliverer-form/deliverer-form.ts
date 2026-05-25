@@ -7,7 +7,7 @@ import {FormControl, FormGroup, ReactiveFormsModule, Validators} from "@angular/
 import {GetDelivererDto} from "../../services/api";
 
 @Component({
-  selector: 'app-deliverer-form',
+    selector: 'app-deliverer-form',
     imports: [
         NzColDirective,
         NzFlexDirective,
@@ -18,15 +18,16 @@ import {GetDelivererDto} from "../../services/api";
         NzInputDirective,
         ReactiveFormsModule
     ],
-  templateUrl: './deliverer-form.html',
-  styleUrl: './deliverer-form.css',
+    templateUrl: './deliverer-form.html',
+    styleUrl: './deliverer-form.css',
 })
 export class DelivererForm {
     delivererForm: FormGroup = new FormGroup({
         transporter: new FormControl<string>(null, [Validators.required])
     })
 
-    deliverer= input<GetDelivererDto>();
+    deliverer = input<GetDelivererDto>();
+
     constructor() {
         effect(() => {
             if (this.deliverer()) {

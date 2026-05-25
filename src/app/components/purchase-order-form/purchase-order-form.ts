@@ -7,7 +7,7 @@ import {NzInputDirective} from "ng-zorro-antd/input";
 import {GetPurchaseOrderDto} from "../../services/api";
 
 @Component({
-  selector: 'app-purchase-order-form',
+    selector: 'app-purchase-order-form',
     imports: [
         FormsModule,
         NzColDirective,
@@ -19,15 +19,16 @@ import {GetPurchaseOrderDto} from "../../services/api";
         NzInputDirective,
         ReactiveFormsModule
     ],
-  templateUrl: './purchase-order-form.html',
-  styleUrl: './purchase-order-form.css',
+    templateUrl: './purchase-order-form.html',
+    styleUrl: './purchase-order-form.css',
 })
 export class PurchaseOrderForm {
     purchaseOrderForm: FormGroup = new FormGroup({
-        purchaseConditions: new FormControl<string>(null,[Validators.required])
+        purchaseConditions: new FormControl<string>(null, [Validators.required])
     })
 
-    purchaseOrder= input<GetPurchaseOrderDto>();
+    purchaseOrder = input<GetPurchaseOrderDto>();
+
     constructor() {
         effect(() => {
             if (this.purchaseOrder()) {

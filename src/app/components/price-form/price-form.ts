@@ -7,7 +7,7 @@ import {NzInputDirective} from "ng-zorro-antd/input";
 import {GetPriceDto, GetSupplierDto} from "../../services/api";
 
 @Component({
-  selector: 'app-price-form',
+    selector: 'app-price-form',
     imports: [
         FormsModule,
         NzColDirective,
@@ -19,15 +19,16 @@ import {GetPriceDto, GetSupplierDto} from "../../services/api";
         NzInputDirective,
         ReactiveFormsModule
     ],
-  templateUrl: './price-form.html',
-  styleUrl: './price-form.css',
+    templateUrl: './price-form.html',
+    styleUrl: './price-form.css',
 })
 export class PriceForm {
     priceForm: FormGroup = new FormGroup({
         price: new FormControl<string>(null, [Validators.required]),
     })
 
-    price= input<GetPriceDto>();
+    price = input<GetPriceDto>();
+
     constructor() {
         effect(() => {
             if (this.price()) {

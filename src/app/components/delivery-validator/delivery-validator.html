@@ -1,5 +1,6 @@
 <div class="livraisons-container">
-    <input type="text" placeholder="Rechercher une livraison" class="search-input" (input)="search.set($any($event.target).value)"/>
+    <input type="text" placeholder="Rechercher une livraison" class="search-input"
+           (input)="search.set($any($event.target).value)"/>
 
     <div class="livraisons-list">
         @for (deliveryItem of filteredLivraisons(); track deliveryItem.id) {
@@ -11,7 +12,7 @@
                 </div>
 
                 <button nz-button nzType="primary" [nzSize]="size" nzShape="round" (click)="validate(deliveryItem.id)">
-                    <nz-icon nzType="check" />
+                    <nz-icon nzType="check"/>
                     Valider
                 </button>
             </div>
