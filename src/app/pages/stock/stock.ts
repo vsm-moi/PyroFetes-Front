@@ -2,7 +2,6 @@ import {Component, inject, viewChild} from '@angular/core';
 import {StockTable} from "../../components/stock-table/stock-table";
 import {Search} from "../../components/search/search";
 import {ModalButton} from "../../components/modal-button/modal-button";
-import {QuotationForm} from "../../components/quotation-form/quotation-form";
 import {PurchaseordersService, QuotationsService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
@@ -113,12 +112,14 @@ export class Stock {
             );
             this.notificationService.success('Succès', 'Devis créé');
         } catch (e) {
+            console.log(this.createQuotation());
             this.notificationService.error('Erreur', 'Erreur lors de la création du devis.');
         }
 
     }
 
     async onModalQuotationOk() {
+        console.log(this.createQuotation().createQuotationForm.getRawValue());
         await this.addQuotation();
         this.createQuotation().createQuotationForm.reset();
         this.modalButtonQuotation().isVisible = false;
