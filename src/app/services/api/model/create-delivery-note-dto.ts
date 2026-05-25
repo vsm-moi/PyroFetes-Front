@@ -14,6 +14,7 @@ export interface CreateDeliveryNoteDto {
     estimateDeliveryDate?: string;
     expeditionDate?: string;
     delivererId?: number;
+    supplierId?: number;
     productQuantities?: { [key: string]: number; } | null;
 }
 

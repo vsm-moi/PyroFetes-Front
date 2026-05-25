@@ -125,7 +125,8 @@ export class PurchaseOrderTable implements OnInit {
                 expeditionDate: date,
                 estimateDeliveryDate: estimateDate,
                 delivererId: 1,
-                productQuantities: productQuantities
+                productQuantities: productQuantities,
+                supplierId: purchaseOrder.supplierId
             };
 
             await firstValueFrom(this.deliveryNoteService.createDeliveryNoteEndpoint(deliveryNoteDto));
