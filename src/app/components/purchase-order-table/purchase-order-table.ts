@@ -8,17 +8,14 @@ import {ModalButton} from "../modal-button/modal-button";
 import {
     CreateDeliveryNoteDto,
     DeliverynotesService,
-    GetDeliveryNoteDto, GetProductDeliveryDto,
     GetPurchaseOrderDto,
     GetPurchaseProductDto,
     PurchaseordersService,
-    PurchaseproductsService
 } from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
 import {FileService} from "../../services/file.service";
 import {QuantityForm} from "../quantity-form/quantity-form";
-import {PurchaseOrder} from "../../pages/purchase-order/purchase-order";
 
 @Component({
     selector: 'app-purchase-order-table',
@@ -38,7 +35,6 @@ export class PurchaseOrderTable implements OnInit {
     private purchaseOrdersService = inject(PurchaseordersService);
     private notificationService = inject(NzNotificationService);
     private fileService = inject(FileService);
-    private purchaseProductService = inject(PurchaseproductsService);
     private deliveryNoteService = inject(DeliverynotesService);
     purchaseOrders = signal<GetPurchaseOrderDto[]>([]);
     purchaseOrdersLoading = signal<boolean>(false);
@@ -164,7 +160,7 @@ export class PurchaseOrderTable implements OnInit {
     async deleteProduct(productId: number, purchaseOrderId: number) {
         this.purchaseOrdersLoading.set(true)
         try {
-            await firstValueFrom(this.purchaseProductService.deletePurchaseProductEndpoint(productId, purchaseOrderId))
+            await firstValueFrom(this.purchaseOrdersService.deleteProductFromPurchaseOrderEndpoint(productId, purchaseOrderId))
             this.notificationService.success(
                 'Success',
                 'Suppression effectuée'
@@ -190,7 +186,7 @@ export class PurchaseOrderTable implements OnInit {
 
         try {
             const quantity = updateQuantityComponent.quantityForm.getRawValue();
-            await firstValueFrom(this.purchaseProductService.patchPurchaseProductQuantityEndpoint(productId, purchaseOrderId, quantity))
+            await firstValueFrom(this.purchaseOrdersService.patchPurchaseProductQuantityEndpoint(productId, purchaseOrderId, quantity))
 
             this.notificationService.success('Success', 'Quantité modifiée')
         } catch (e) {

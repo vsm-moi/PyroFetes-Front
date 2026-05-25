@@ -22,6 +22,7 @@ export interface GetPurchaseProductDto {
     productLink?: string | null;
     productMinimalQuantity?: number;
     productPrice?: number;
+    purchaseOrderId?: number;
     quantity?: number;
 }
 

@@ -22,5 +22,6 @@ export interface GetQuotationProductDto {
     productImage?: string | null;
     productLink?: string | null;
     productMinimalQuantity?: number;
+    quotationId?: number;
 }
 
