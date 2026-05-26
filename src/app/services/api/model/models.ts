@@ -24,6 +24,7 @@ export * from './get-supplier-dto';
 export * from './get-token-dto';
 export * from './get-total-quantity-dto';
 export * from './get-user-dto';
+export * from './get-ware-house-dto';
 export * from './get-ware-house-product-dto';
 export * from './patch-delivery-note-real-delivery-date-dto';
 export * from './patch-price-selling-price-dto';

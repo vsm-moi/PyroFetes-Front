@@ -28,4 +28,7 @@ import {UsersService} from './users.service';
 export * from './warehouseproducts.service';
 import {WarehouseproductsService} from './warehouseproducts.service';
 
-export const APIS = [DeliverersService, DeliverynotesService, PricesService, ProductsService, PurchaseordersService, QuotationsService, SettingsService, SuppliersService, UsersService, WarehouseproductsService];
+export * from './warehouses.service';
+import {WarehousesService} from './warehouses.service';
+
+export const APIS = [DeliverersService, DeliverynotesService, PricesService, ProductsService, PurchaseordersService, QuotationsService, SettingsService, SuppliersService, UsersService, WarehouseproductsService, WarehousesService];

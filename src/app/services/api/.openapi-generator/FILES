@@ -14,6 +14,7 @@ api/settings.service.ts
 api/suppliers.service.ts
 api/users.service.ts
 api/warehouseproducts.service.ts
+api/warehouses.service.ts
 configuration.ts
 encoder.ts
 git_push.sh
@@ -44,6 +45,7 @@ model/get-supplier-dto.ts
 model/get-token-dto.ts
 model/get-total-quantity-dto.ts
 model/get-user-dto.ts
+model/get-ware-house-dto.ts
 model/get-ware-house-product-dto.ts
 model/models.ts
 model/patch-delivery-note-real-delivery-date-dto.ts
