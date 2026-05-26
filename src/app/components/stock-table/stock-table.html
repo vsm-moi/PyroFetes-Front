@@ -1,18 +1,16 @@
 <nz-table
-        [nzData]="filteredProducts()"
+        [nzData]="products()"
         [nzFrontPagination]="false"
         [nzLoading]="productsLoading()"
-        (nzCurrentPageDataChange)="onCurrentPageDataChange($event)"
 >
     <thead>
     <tr class="text-center">
         <th nzWidth="40px">
-            <label
-                    nz-checkbox
-                    [(ngModel)]="checked"
-                    [nzIndeterminate]="indeterminate"
-                    (ngModelChange)="onAllChecked($event)"
-            ></label>
+            <label nz-checkbox
+                   [(ngModel)]="checked"
+                   [nzIndeterminate]="indeterminate"
+                   (ngModelChange)="allCheck($event)">
+            </label>
         </th>
         <th>Nom</th>
         <th>Référence</th>
@@ -27,16 +25,15 @@
     </thead>
 
     <tbody class="text-center">
-        @for (product of filteredProducts(); track product.id) {
+        @for (product of products(); track product.id) {
             <tr>
                 <td nzWidth="40px">
                     <label
                             nz-checkbox
-                            [ngModel]="setOfCheckedId.has(product.id)"
+                            [ngModel]="selectedIds.includes(product.id)"
                             (ngModelChange)="onItemChecked(product.id, $event)"
                     ></label>
                 </td>
-
                 <td>{{ product.name }}</td>
                 <td>{{ product.references }}</td>
                 <td>{{ product.nec }}</td>

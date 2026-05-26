@@ -22,6 +22,8 @@ import {GetSupplierDto} from "../../services/api";
     styleUrl: './supplier-form.css',
 })
 export class SupplierForm {
+    supplier = input<GetSupplierDto>();
+
     supplierForm: FormGroup = new FormGroup({
         name: new FormControl<string>(null, [Validators.required]),
         email: new FormControl<string>(null, [Validators.required]),
@@ -32,8 +34,6 @@ export class SupplierForm {
         deliveryDelay: new FormControl<string>(null, [Validators.required]),
 
     })
-
-    supplier = input<GetSupplierDto>();
 
     constructor() {
         effect(() => {
