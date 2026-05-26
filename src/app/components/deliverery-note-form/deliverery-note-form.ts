@@ -31,13 +31,16 @@ export class DelivereryNoteForm implements OnInit {
         trackingNumber: new FormControl<string>(null),
         delivererId: new FormControl<number>(null, [Validators.required]),
         expeditionDate: new FormControl(null, [Validators.required]),
-        estimatedDate: new FormControl(null),
+        estimatedDate: new FormControl(null, [Validators.required]),
         realDeliveryDate: new FormControl(null)
     })
 
     private deliverersService = inject(DeliverersService);
     private notificationService = inject(NzNotificationService);
+
     deliverers = signal<GetDelivererDto[]>([]);
+
+    deliveryNote = input<GetDeliveryNoteDto>();
 
     async fetchDeliverers() {
         try {
@@ -51,12 +54,6 @@ export class DelivereryNoteForm implements OnInit {
     async ngOnInit() {
         await this.fetchDeliverers();
     }
-
-    filter(input: string, option: any) {
-        return option.nzLabel.toLowerCase().includes(input.toLowerCase());
-    }
-
-    deliveryNote = input<GetDeliveryNoteDto>();
 
     constructor() {
         effect(() => {

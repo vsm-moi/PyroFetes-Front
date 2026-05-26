@@ -9,6 +9,7 @@
         <th>Date d'expédition</th>
         <th>Date de livraison estimée</th>
         <th>Date de livraison réelle</th>
+        <th>Statut</th>
         <th>Action</th>
     </tr>
     </thead>
@@ -20,6 +21,15 @@
                 <td>{{ deliveryNote.expeditionDate | date: 'dd/MM/yyyy' }}</td>
                 <td>{{ deliveryNote.estimateDeliveryDate | date: 'dd/MM/yyyy' }}</td>
                 <td>{{ deliveryNote.realDeliveryDate | date: 'dd/MM/yyyy' }}</td>
+                <td>
+                    @if (deliveryNote.estimateDeliveryDate >= date && deliveryNote.realDeliveryDate == null) {
+                        <p class="text-blue-900 font-semibold">En cours</p>
+                    } @else if (deliveryNote.realDeliveryDate == null) {
+                        <p class="text-red-600 font-semibold">En retard</p>
+                    } @else {
+                        <p class="text-green-800 font-semibold">Terminée</p>
+                    }
+                </td>
                 <td>
                     <div style="justify-content: center; display: flex">
                         <nz-icon nzType="check" nzTheme="outline" (click)="validate(deliveryNote.id)"
