@@ -28,7 +28,7 @@
             </tr>
             </thead>
             <tbody formArrayName="lines">
-                @for (line of lines.controls.slice(); let i = $index; track i) {
+                @for (line of lines.controls; let i = $index; track i) {
                     <tr [formGroupName]="i" class="text-center">
                         <td class="text-center">{{ line.value.name }}</td>
                         <td class="text-center">
