@@ -22,13 +22,8 @@
             <app-create-quotation-form #quotationForm></app-create-quotation-form>
         </app-modal-button>
     }
-
-    <div class="ml-95 w-150">
-        <app-search (searchEvent)="onProductSearch($event)"></app-search>
-
-    </div>
 </div>
 
-<div class="mt-1">
+<div class="mt-4">
     <app-stock-table #stockTable (selectionChange)="onSelectionChange($event)"></app-stock-table>
 </div>

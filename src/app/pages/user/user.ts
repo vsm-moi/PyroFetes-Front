@@ -2,7 +2,6 @@ import {Component, inject, viewChild} from '@angular/core';
 import {UserTable} from "../../components/user-table/user-table";
 import {ModalButton} from "../../components/modal-button/modal-button";
 import {ProfilForm} from "../../components/profil-form/profil-form";
-import {Search} from "../../components/search/search";
 import {UsersService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
@@ -13,7 +12,6 @@ import {firstValueFrom} from "rxjs";
         UserTable,
         ModalButton,
         ProfilForm,
-        Search
     ],
     templateUrl: './user.html',
     styleUrl: './user.css',

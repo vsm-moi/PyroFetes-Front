@@ -1,5 +1,4 @@
 import {Component, inject, viewChild} from '@angular/core';
-import {Search} from "../../components/search/search";
 import {ModalButton} from "../../components/modal-button/modal-button";
 import {SupplierTable} from "../../components/supplier-table/supplier-table";
 import {SupplierForm} from "../../components/supplier-form/supplier-form";
@@ -10,7 +9,6 @@ import {firstValueFrom} from "rxjs";
 @Component({
     selector: 'app-supplier',
     imports: [
-        Search,
         SupplierForm,
         SupplierTable,
         ModalButton
@@ -34,10 +32,6 @@ export class Supplier {
 
     onModalCancel() {
         this.modal().isVisible = false;
-    }
-
-    onSupplierSearch(query: string) {
-        this.supplierTable().applySearch(query);
     }
 
     async addSupplier() {

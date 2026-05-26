@@ -2,7 +2,6 @@ import {Component, inject, viewChild} from '@angular/core';
 import {ModalButton} from "../../components/modal-button/modal-button";
 import {DelivererTable} from "../../components/deliverer-table/deliverer-table";
 import {DelivererForm} from "../../components/deliverer-form/deliverer-form";
-import {Search} from "../../components/search/search";
 import {DeliverersService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
@@ -13,7 +12,6 @@ import {firstValueFrom} from "rxjs";
         ModalButton,
         DelivererTable,
         DelivererForm,
-        Search
     ],
     templateUrl: './deliverer.html',
     styleUrl: './deliverer.css',
