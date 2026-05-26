@@ -43,11 +43,11 @@ export class Stock {
     }
 
     openPurchaseOrderForm() {
-        this.createPurchaseOrder().syncSelectedProducts(this.getSelectedProducts());
+        this.createPurchaseOrder().addProductToForm(this.getSelectedProducts());
     }
 
     openQuotationForm() {
-        this.createQuotation().syncSelectedProducts(this.getSelectedProducts());
+        this.createQuotation().addProductToForm(this.getSelectedProducts());
     }
 
     openSupplierForm() {
@@ -76,6 +76,8 @@ export class Stock {
             purchaseConditions: form.get('purchaseConditions')!.value,
             products: orderLines
         };
+
+        console.log(purchaseOrder);
 
         try {
             await firstValueFrom(this.purchaseOrdersService.createPurchaseOrder(purchaseOrder));

@@ -25,28 +25,25 @@ import {NzInputDirective} from "ng-zorro-antd/input";
     ]
 })
 export class CreatePurchaseorderForm {
-    createPurchaseOrderForm: FormGroup
-
-    constructor(private fb: FormBuilder) {
-        this.createPurchaseOrderForm = this.fb.group({
-            purchaseConditions: new FormControl<string | null>(null, Validators.required),
-            lines: this.fb.array([])
-        });
-    }
+    createPurchaseOrderForm: FormGroup = new FormGroup({
+        purchaseConditions: new FormControl<string | null>(null, Validators.required),
+        lines: new FormArray([], Validators.required),
+    })
 
     get lines(): FormArray {
         return this.createPurchaseOrderForm.get('lines') as FormArray;
     }
 
-    // Ajouter des produits sélectionnés dans le formulaire
-    syncSelectedProducts(selectedProducts: GetProductDto[]) {
+    addProductToForm(selectedProducts: GetProductDto[]) {
         this.lines.clear();
         selectedProducts.forEach(p => {
-            this.lines.push(this.fb.group({
-                productId: [p.id],
-                name: [p.name],
-                quantity: [1, [Validators.required, Validators.min(1)]]
-            }));
+            this.lines.push(
+                new FormGroup({
+                    productId: new FormControl(p.id),
+                    name: new FormControl(p.name),
+                    quantity: new FormControl(1, [Validators.required,Validators.min(0)])
+                })
+            );
         });
     }
 }
