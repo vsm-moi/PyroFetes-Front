@@ -77,7 +77,7 @@ export class CreatePurchaseorderForm {
         this.refresh();
     }
 
-    refresh(){
+    refresh() {
         this.lines.clear();
 
         this.getProductsOfSupplier().forEach(x => {
