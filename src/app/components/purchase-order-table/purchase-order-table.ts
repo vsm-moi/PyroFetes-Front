@@ -16,6 +16,7 @@ import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
 import {FileService} from "../../services/file.service";
 import {QuantityForm} from "../quantity-form/quantity-form";
+import {DelivererChoice} from "../deliverer-choice/deliverer-choice";
 
 @Component({
     selector: 'app-purchase-order-table',
@@ -27,6 +28,7 @@ import {QuantityForm} from "../quantity-form/quantity-form";
         PurchaseOrderForm,
         ModalButton,
         QuantityForm,
+        DelivererChoice,
     ],
     templateUrl: './purchase-order-table.html',
     styleUrl: './purchase-order-table.css',
@@ -36,10 +38,13 @@ export class PurchaseOrderTable implements OnInit {
     private notificationService = inject(NzNotificationService);
     private fileService = inject(FileService);
     private deliveryNoteService = inject(DeliverynotesService);
+
     purchaseOrders = signal<GetPurchaseOrderDto[]>([]);
     purchaseOrdersLoading = signal<boolean>(false);
+
     modal = viewChild.required<ModalNav>('modalNav');
     modalQuantity = viewChild.required<ModalNav>('modalQuantity');
+    modalDeliverer = viewChild.required<ModalNav>('modalDeliverer');
 
     async ngOnInit() {
         await this.fetchPurchaseOrder();
@@ -94,9 +99,11 @@ export class PurchaseOrderTable implements OnInit {
         this.purchaseOrdersLoading.set(false)
     }
 
-    async transfer(purchaseOrder: GetPurchaseOrderDto) {
+    async transfer(purchaseOrder: GetPurchaseOrderDto, delivererForm: DelivererChoice) {
         this.purchaseOrdersLoading.set(true);
         try {
+            const deliverer = delivererForm.choiceDelivererForm.getRawValue();
+
             const today = new Date();
             const date = today.toISOString().split('T')[0]; // yyyy-mm-dd
 
@@ -124,15 +131,14 @@ export class PurchaseOrderTable implements OnInit {
                 trackingNumber: trackingValue,
                 expeditionDate: date,
                 estimateDeliveryDate: estimateDate,
-                delivererId: 1,
+                delivererId: deliverer.delivererId,
                 productQuantities: productQuantities,
                 supplierId: purchaseOrder.supplierId
             };
 
             await firstValueFrom(this.deliveryNoteService.createDeliveryNoteEndpoint(deliveryNoteDto));
             this.notificationService.success('Succès', 'Bon de livraison créé avec succès');
-        } catch (e) {
-            console.error(e);
+        } catch {
             this.notificationService.error('Erreur', 'Erreur lors du transfert');
         }
         this.purchaseOrdersLoading.set(false);
@@ -189,9 +195,9 @@ export class PurchaseOrderTable implements OnInit {
             const quantity = updateQuantityComponent.quantityForm.getRawValue();
             await firstValueFrom(this.purchaseOrdersService.patchPurchaseProductQuantityEndpoint(productId, purchaseOrderId, quantity))
 
-            this.notificationService.success('Success', 'Quantité modifiée')
-        } catch (e) {
-            this.notificationService.error('Erreur', 'Erreur lors de la modification')
+            this.notificationService.success('Success', 'Quantité modifiée');
+        } catch {
+            this.notificationService.error('Erreur', 'Erreur lors de la modification');
         }
     }
 
@@ -200,6 +206,11 @@ export class PurchaseOrderTable implements OnInit {
     openEditModal(purchaseOrder: GetPurchaseOrderDto) {
         this.selectedPurchaseOrder = {...purchaseOrder};
         this.modal().showModal();
+    }
+
+    openDelivererModal(purchaseOrder: GetPurchaseOrderDto) {
+        this.selectedPurchaseOrder = {...purchaseOrder};
+        this.modalDeliverer().showModal();
     }
 
     async onModalOk(id: number, updatePurchaseOrderComponent: PurchaseOrderForm, modal: ModalNav) {

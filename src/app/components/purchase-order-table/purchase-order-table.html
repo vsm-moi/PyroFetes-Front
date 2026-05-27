@@ -66,7 +66,7 @@
                         <nz-icon nzType="export" nzTheme="outline" (click)="export(purchaseOrder.id)"
                                  class="cursor-pointer text-green-700"/>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="interaction" nzTheme="outline" (click)="transfer(purchaseOrder)"
+                        <nz-icon nzType="interaction" nzTheme="outline" (click)="openDelivererModal(purchaseOrder)"
                                  class="cursor-pointer text-blue-700"/>
                     </div>
                 </td>
@@ -76,7 +76,7 @@
 </nz-table>
 
 <div class="hidden">
-    <app-modal-nav #modalNav nameIcon="edit" [name]="'Modification des conditions de vente'"
+    <app-modal-nav #modalNav nameIcon="edit" name="Modification des conditions de vente"
                    (ok)="onModalOk(selectedPurchaseOrder.id, purchaseOrderForm, modalNav)"
                    (cancel)="onModalCancel(modalNav)">
         <app-purchase-order-form #purchaseOrderForm [purchaseOrder]="selectedPurchaseOrder"></app-purchase-order-form>
@@ -84,9 +84,17 @@
 </div>
 
 <div class="hidden">
-    <app-modal-nav #modalQuantity nameIcon="edit" [name]="'Modification de la quantité'"
+    <app-modal-nav #modalQuantity nameIcon="edit" name="Modification de la quantité"
                    (ok)="onModalQuantityOk(selectedQuantity.productId, selectedQuantity.purchaseOrderId, quantityForm, modalQuantity)"
                    (cancel)="onModalCancel(modalQuantity)">
         <app-quantity-form #quantityForm [quantity]="selectedQuantity"></app-quantity-form>
+    </app-modal-nav>
+</div>
+
+<div class="hidden">
+    <app-modal-nav #modalDeliverer nameIcon="edit" name="Choix du transporteur"
+                   (ok)="transfer(selectedPurchaseOrder, delivererChoice)"
+                   (cancel)="onModalCancel(modalDeliverer)">
+        <app-deliverer-choice #delivererChoice></app-deliverer-choice>
     </app-modal-nav>
 </div>
