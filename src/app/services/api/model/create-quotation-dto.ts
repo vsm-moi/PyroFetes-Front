@@ -13,6 +13,8 @@ import {CreateProductQuotationDto} from './create-product-quotation-dto';
 export interface CreateQuotationDto {
     message?: string | null;
     conditionsSale?: string | null;
+    customerId?: number;
+    supplierId?: number;
     products?: Array<CreateProductQuotationDto> | null;
 }
 

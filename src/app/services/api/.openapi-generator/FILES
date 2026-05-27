@@ -4,6 +4,7 @@ README.md
 api.base.service.ts
 api.module.ts
 api/api.ts
+api/customers.service.ts
 api/deliverers.service.ts
 api/deliverynotes.service.ts
 api/prices.service.ts
@@ -31,6 +32,7 @@ model/create-purchase-product-dto.ts
 model/create-quotation-dto.ts
 model/create-supplier-dto.ts
 model/create-user-dto.ts
+model/get-customer-dto.ts
 model/get-deliverer-dto.ts
 model/get-delivery-note-dto.ts
 model/get-price-dto.ts

@@ -1,3 +1,6 @@
+export * from './customers.service';
+import {CustomersService} from './customers.service';
+
 export * from './deliverers.service';
 import {DeliverersService} from './deliverers.service';
 
@@ -31,4 +34,4 @@ import {WarehouseproductsService} from './warehouseproducts.service';
 export * from './warehouses.service';
 import {WarehousesService} from './warehouses.service';
 
-export const APIS = [DeliverersService, DeliverynotesService, PricesService, ProductsService, PurchaseordersService, QuotationsService, SettingsService, SuppliersService, UsersService, WarehouseproductsService, WarehousesService];
+export const APIS = [CustomersService, DeliverersService, DeliverynotesService, PricesService, ProductsService, PurchaseordersService, QuotationsService, SettingsService, SuppliersService, UsersService, WarehouseproductsService, WarehousesService];

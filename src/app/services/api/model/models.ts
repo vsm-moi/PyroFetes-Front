@@ -10,6 +10,7 @@ export * from './create-purchase-product-dto';
 export * from './create-quotation-dto';
 export * from './create-supplier-dto';
 export * from './create-user-dto';
+export * from './get-customer-dto';
 export * from './get-deliverer-dto';
 export * from './get-delivery-note-dto';
 export * from './get-price-dto';

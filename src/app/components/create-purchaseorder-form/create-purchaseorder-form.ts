@@ -72,9 +72,8 @@ export class CreatePurchaseorderForm {
             );
         });
 
-        const bestSupplier = this.getBestSupplier();
         this.createPurchaseOrderForm.patchValue({
-            supplierId: bestSupplier.id,
+            supplierId: this.getBestSupplier().id,
         });
     }
 }

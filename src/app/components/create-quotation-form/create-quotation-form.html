@@ -1,6 +1,22 @@
 <form [formGroup]="createQuotationForm">
     <nz-form-item nz-flex>
         <nz-form-label nzSpan="12" nzRequired>
+            Client
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
+            <nz-select formControlName="customerId" nzPlaceHolder="Choisir un client"
+                       nzShowSearch>
+                @for (customer of customers(); track customer.id) {
+                    <nz-option [nzLabel]="customer.note" [nzValue]="customer.id"></nz-option>
+                }
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="12" nzRequired>
             Message
         </nz-form-label>
 
@@ -15,7 +31,7 @@
         </nz-form-label>
 
         <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
-            <input nz-input placeholder="Conditions générales de vente" formControlName="purchaseConditions">
+            <input nz-input placeholder="Conditions générales de vente" formControlName="conditionsSale">
         </nz-form-control>
     </nz-form-item>
 

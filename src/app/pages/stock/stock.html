@@ -23,6 +23,7 @@
                           (ok)="onModalQuotationOk()"
                           (cancel)="onModalQuotationCancel()">
             <app-create-quotation-form #quotationForm
+                                       [suppliers]="suppliers()"
                                        [products]="selectedProducts()">
             </app-create-quotation-form>
         </app-modal-button>
