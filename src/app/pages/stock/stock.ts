@@ -4,6 +4,8 @@ import {ModalButton} from "../../components/modal-button/modal-button";
 import {CreatePurchaseorderForm} from "../../components/create-purchaseorder-form/create-purchaseorder-form";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {
+    CreatePurchaseOrderDto,
+    GetProductDto,
     GetSupplierDto,
     PurchaseordersService,
     QuotationsService,
@@ -39,35 +41,36 @@ export class Stock implements OnInit {
     private suppliersService = inject(SuppliersService);
     private notificationService = inject(NzNotificationService);
 
-    products = signal([]);
+    products = signal<GetProductDto[]>([]);
     suppliers = signal<GetSupplierDto[]>([]);
+    selectedProducts = signal([]);
 
-    productIds = [];
+    productIds = signal<number[]>([]);
 
     async ngOnInit() {
         try {
             const suppliers = await firstValueFrom(this.suppliersService.getAllSuppliersEndpoint());
             this.suppliers.set(suppliers);
-        }
-        catch {
+        } catch {
             this.notificationService.error('Erreur', 'Erreur de communication avec l\'API');
         }
     }
 
-    getSelectedProducts() {
-        return this.products().filter(x => this.productIds.includes(x.id));
+    onSelectionChange(ids: number[]) {
+        this.productIds.set(ids);
+        this.selectedProducts.set(this.products().filter(x => ids.includes(x.id)));
     }
 
     openPurchaseOrderForm() {
-        this.createPurchaseOrder().addProductToForm(this.getSelectedProducts());
+        this.createPurchaseOrder().addProductToForm();
     }
 
     openQuotationForm() {
-        this.createQuotation().addProductToForm(this.getSelectedProducts());
+        this.createQuotation().addProductToForm();
     }
 
     openSupplierForm() {
-        this.addProduct().addProductToForm(this.getSelectedProducts());
+        this.addProduct().addProductToForm();
     }
 
     async addPurchaseOrder() {
@@ -88,9 +91,10 @@ export class Stock implements OnInit {
             return;
         }
 
-        const purchaseOrder = {
-            purchaseConditions: form.get('purchaseConditions')!.value,
-            products: orderLines
+        const purchaseOrder: CreatePurchaseOrderDto = {
+            purchaseConditions: form.value.purchaseConditions,
+            products: orderLines,
+            supplierId: form.value.supplierId
         };
 
         try {
@@ -163,7 +167,8 @@ export class Stock implements OnInit {
                 );
 
                 success++;
-            } catch {}
+            } catch {
+            }
         }
         this.notificationService.success('Succès', `${success} produits ajoutés`);
     }

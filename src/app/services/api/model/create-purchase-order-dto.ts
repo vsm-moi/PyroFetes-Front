@@ -12,6 +12,7 @@ import {CreatePurchaseOrderProductDto} from './create-purchase-order-product-dto
 
 export interface CreatePurchaseOrderDto {
     purchaseConditions?: string | null;
+    supplierId?: number;
     products?: Array<CreatePurchaseOrderProductDto> | null;
 }
 

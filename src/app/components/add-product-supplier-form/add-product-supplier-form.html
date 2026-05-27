@@ -6,7 +6,7 @@
 
         <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
             <nz-select formControlName="supplierId" nzPlaceHolder="Choisir un fournisseur" nzShowSearch>
-                @for (supplier of suppliers(); track supplier.id){
+                @for (supplier of suppliers(); track supplier.id) {
                     <nz-option [nzLabel]="supplier.name" [nzValue]="supplier.id"></nz-option>
                 }
             </nz-select>
