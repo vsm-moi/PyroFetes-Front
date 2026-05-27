@@ -1,5 +1,12 @@
 import {inject, Injectable} from '@angular/core';
-import {GetProductDto, GetSupplierDto, PurchaseordersService, WarehouseproductsService} from "./api";
+import {
+    CreateDeliveryNoteDto,
+    DeliverynotesService,
+    GetProductDto, GetPurchaseOrderDto,
+    GetSupplierDto,
+    PurchaseordersService,
+    WarehouseproductsService
+} from "./api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {firstValueFrom} from "rxjs";
 
@@ -8,6 +15,7 @@ import {firstValueFrom} from "rxjs";
 })
 export class StockAlert {
     private purchaseOrdersService = inject(PurchaseordersService);
+    private deliveryNotesService = inject(DeliverynotesService);
     private notificationsService = inject(NzNotificationService);
     private wareHousseProductsService = inject(WarehouseproductsService);
 
@@ -50,7 +58,7 @@ export class StockAlert {
             );
 
             try {
-                await firstValueFrom(this.purchaseOrdersService.createPurchaseOrder({
+                const purchaseOrder: GetPurchaseOrderDto = await firstValueFrom(this.purchaseOrdersService.createPurchaseOrder({
                     purchaseConditions: "Non précisée - Commande automatique pour réapprovisionnement",
                     supplierId: supplier.id,
                     products: productsWithQuantity.map(x => {
@@ -60,6 +68,28 @@ export class StockAlert {
                             quantity: quantityAdded
                         };
                     })
+                }));
+
+                const date = new Date().toISOString().split('T')[0];
+
+                let trackingValue = 'TRK-AUTO-';
+                const idStr = purchaseOrder.id?.toString() ?? '';
+                if (idStr.length < 2) trackingValue += '00' + idStr + '-' + date;
+                else if (idStr.length < 3) trackingValue += '0' + idStr + '-' + date;
+                else trackingValue += idStr.substring(0, 3) + date.replace(/-/g, '');
+
+                const productQuantities: Record<number, number> = {};
+                purchaseOrder.products?.forEach(p => {
+                    if (p.productId != null && p.quantity != null) {
+                        productQuantities[p.productId] = p.quantity;
+                    }
+                });
+
+                await firstValueFrom(this.deliveryNotesService.createDeliveryNoteEndpoint({
+                    trackingNumber: trackingValue,
+                    supplierId: supplier.id,
+                    delivererId: 1,
+                    productQuantities: productQuantities
                 }));
             } catch {
                 this.notificationsService.error('Erreur', 'Erreur lors de la génération du bon de commande.');
