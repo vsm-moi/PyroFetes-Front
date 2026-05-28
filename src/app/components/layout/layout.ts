@@ -32,7 +32,7 @@ export class Layout {
     private authService = inject(AuthService);
     private router = inject(Router);
 
-    async disconnect(){
+    async disconnect() {
         this.authService.logout();
         await this.router.navigate(['/login']);
     }

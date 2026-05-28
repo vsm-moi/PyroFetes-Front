@@ -20,6 +20,7 @@ export class User {
     modal = viewChild.required<ModalButton>('modalButton');
     createUser = viewChild.required<ProfilForm>('profilForm');
     usersTable = viewChild.required<UserTable>('userTable');
+
     private usersService = inject(UsersService);
     private notificationService = inject(NzNotificationService)
 
