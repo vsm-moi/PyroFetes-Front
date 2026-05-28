@@ -1,0 +1,32 @@
+import {Component} from '@angular/core';
+import {ModalNav} from "../modal-nav/modal-nav";
+import {NzContentComponent, NzHeaderComponent, NzLayoutComponent} from "ng-zorro-antd/layout";
+import {NzIconDirective} from "ng-zorro-antd/icon";
+import {NzMenuDirective, NzMenuItemComponent, NzSubMenuComponent} from "ng-zorro-antd/menu";
+import {Profil} from "../profil/profil";
+import {RouterLink, RouterLinkActive, RouterOutlet} from "@angular/router";
+import {SettingForm} from "../setting-form/setting-form";
+
+@Component({
+    selector: 'app-layout',
+    imports: [
+        ModalNav,
+        NzContentComponent,
+        NzHeaderComponent,
+        NzIconDirective,
+        NzLayoutComponent,
+        NzMenuDirective,
+        NzMenuItemComponent,
+        NzSubMenuComponent,
+        Profil,
+        RouterLink,
+        RouterLinkActive,
+        RouterOutlet,
+        SettingForm
+    ],
+    templateUrl: './layout.html',
+    styleUrl: './layout.css',
+})
+export class Layout {
+
+}

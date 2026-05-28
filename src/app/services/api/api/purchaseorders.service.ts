@@ -152,22 +152,22 @@ export class PurchaseordersService extends BaseService {
      * @param reportProgress flag to report request and response progress.
      */
     public createPurchaseOrder(createPurchaseOrderDto: CreatePurchaseOrderDto, observe?: 'body', reportProgress?: boolean, options?: {
-        httpHeaderAccept?: undefined,
+        httpHeaderAccept?: 'application/json',
         context?: HttpContext,
         transferCache?: boolean
-    }): Observable<any>;
+    }): Observable<GetPurchaseOrderDto>;
     public createPurchaseOrder(createPurchaseOrderDto: CreatePurchaseOrderDto, observe?: 'response', reportProgress?: boolean, options?: {
-        httpHeaderAccept?: undefined,
+        httpHeaderAccept?: 'application/json',
         context?: HttpContext,
         transferCache?: boolean
-    }): Observable<HttpResponse<any>>;
+    }): Observable<HttpResponse<GetPurchaseOrderDto>>;
     public createPurchaseOrder(createPurchaseOrderDto: CreatePurchaseOrderDto, observe?: 'events', reportProgress?: boolean, options?: {
-        httpHeaderAccept?: undefined,
+        httpHeaderAccept?: 'application/json',
         context?: HttpContext,
         transferCache?: boolean
-    }): Observable<HttpEvent<any>>;
+    }): Observable<HttpEvent<GetPurchaseOrderDto>>;
     public createPurchaseOrder(createPurchaseOrderDto: CreatePurchaseOrderDto, observe: any = 'body', reportProgress: boolean = false, options?: {
-        httpHeaderAccept?: undefined,
+        httpHeaderAccept?: 'application/json',
         context?: HttpContext,
         transferCache?: boolean
     }): Observable<any> {
@@ -177,7 +177,9 @@ export class PurchaseordersService extends BaseService {
 
         let localVarHeaders = this.defaultHeaders;
 
-        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([]);
+        const localVarHttpHeaderAcceptSelected: string | undefined = options?.httpHeaderAccept ?? this.configuration.selectHeaderAccept([
+            'application/json'
+        ]);
         if (localVarHttpHeaderAcceptSelected !== undefined) {
             localVarHeaders = localVarHeaders.set('Accept', localVarHttpHeaderAcceptSelected);
         }
@@ -209,7 +211,7 @@ export class PurchaseordersService extends BaseService {
 
         let localVarPath = `/API/purchaseOrders`;
         const {basePath, withCredentials} = this.configuration;
-        return this.httpClient.request<any>('post', `${basePath}${localVarPath}`,
+        return this.httpClient.request<GetPurchaseOrderDto>('post', `${basePath}${localVarPath}`,
             {
                 context: localVarHttpContext,
                 body: createPurchaseOrderDto,

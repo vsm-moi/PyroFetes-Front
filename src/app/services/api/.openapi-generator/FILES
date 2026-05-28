@@ -11,6 +11,7 @@ api/prices.service.ts
 api/products.service.ts
 api/purchaseorders.service.ts
 api/quotations.service.ts
+api/refresh.service.ts
 api/settings.service.ts
 api/suppliers.service.ts
 api/users.service.ts
@@ -42,6 +43,7 @@ model/get-purchase-order-dto.ts
 model/get-purchase-product-dto.ts
 model/get-quotation-dto.ts
 model/get-quotation-product-dto.ts
+model/get-refresh-token-dto.ts
 model/get-setting-dto.ts
 model/get-supplier-dto.ts
 model/get-token-dto.ts
@@ -61,6 +63,7 @@ model/patch-quotation-product-quantity-dto.ts
 model/patch-supplier-delivery-delay-dto.ts
 model/patch-user-password-dto.ts
 model/patch-ware-house-product-quantity-dto.ts
+model/refresh-token-dto.ts
 model/update-deliverer-dto.ts
 model/update-delivery-note-dto.ts
 model/update-product-dto.ts

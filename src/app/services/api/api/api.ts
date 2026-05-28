@@ -19,6 +19,9 @@ import {PurchaseordersService} from './purchaseorders.service';
 export * from './quotations.service';
 import {QuotationsService} from './quotations.service';
 
+export * from './refresh.service';
+import {RefreshService} from './refresh.service';
+
 export * from './settings.service';
 import {SettingsService} from './settings.service';
 
@@ -34,4 +37,4 @@ import {WarehouseproductsService} from './warehouseproducts.service';
 export * from './warehouses.service';
 import {WarehousesService} from './warehouses.service';
 
-export const APIS = [CustomersService, DeliverersService, DeliverynotesService, PricesService, ProductsService, PurchaseordersService, QuotationsService, SettingsService, SuppliersService, UsersService, WarehouseproductsService, WarehousesService];
+export const APIS = [CustomersService, DeliverersService, DeliverynotesService, PricesService, ProductsService, PurchaseordersService, QuotationsService, RefreshService, SettingsService, SuppliersService, UsersService, WarehouseproductsService, WarehousesService];
