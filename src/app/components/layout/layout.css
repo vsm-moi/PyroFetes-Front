@@ -96,6 +96,15 @@ nz-header {
     transition: transform 0.2s ease, color 0.2s ease;
 }
 
+.disconnect {
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.disconnect:hover {
+    color: #40a9ff;
+    transform: scale(1.2);
+}
+
 .right-icons app-modal-nav:hover {
     color: #40a9ff;
     transform: scale(1.2);
