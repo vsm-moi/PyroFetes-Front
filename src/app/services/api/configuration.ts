@@ -1,11 +1,11 @@
-import {HttpHeaders, HttpParams, HttpParameterCodec} from '@angular/common/http';
-import {Param} from './param';
+import { HttpHeaders, HttpParams, HttpParameterCodec } from '@angular/common/http';
+import { Param } from './param';
 
 export interface ConfigurationParameters {
     /**
      *  @deprecated Since 5.0. Use credentials instead
      */
-    apiKeys?: { [key: string]: string };
+    apiKeys?: {[ key: string ]: string};
     username?: string;
     password?: string;
     /**
@@ -31,14 +31,14 @@ export interface ConfigurationParameters {
      * document. They should map to the value used for authentication
      * minus any standard prefixes such as 'Basic' or 'Bearer'.
      */
-    credentials?: { [key: string]: string | (() => string | undefined) };
+    credentials?: {[ key: string ]: string | (() => string | undefined)};
 }
 
 export class Configuration {
     /**
      *  @deprecated Since 5.0. Use credentials instead
      */
-    apiKeys?: { [key: string]: string };
+    apiKeys?: {[ key: string ]: string};
     username?: string;
     password?: string;
     /**
@@ -64,19 +64,9 @@ export class Configuration {
      * document. They should map to the value used for authentication
      * minus any standard prefixes such as 'Basic' or 'Bearer'.
      */
-    credentials: { [key: string]: string | (() => string | undefined) };
+    credentials: {[ key: string ]: string | (() => string | undefined)};
 
-    constructor({
-                    accessToken,
-                    apiKeys,
-                    basePath,
-                    credentials,
-                    encodeParam,
-                    encoder,
-                    password,
-                    username,
-                    withCredentials
-                }: ConfigurationParameters = {}) {
+constructor({ accessToken, apiKeys, basePath, credentials, encodeParam, encoder, password, username, withCredentials }: ConfigurationParameters = {}) {
         if (apiKeys) {
             this.apiKeys = apiKeys;
         }
@@ -118,7 +108,7 @@ export class Configuration {
      * @param contentTypes - the array of content types that are available for selection
      * @returns the selected content-type or <code>undefined</code> if no selection could be made.
      */
-    public selectHeaderContentType(contentTypes: string[]): string | undefined {
+    public selectHeaderContentType (contentTypes: string[]): string | undefined {
         if (contentTypes.length === 0) {
             return undefined;
         }
