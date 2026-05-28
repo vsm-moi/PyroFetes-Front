@@ -4,7 +4,7 @@ import {NzColDirective} from "ng-zorro-antd/grid";
 import {NzFlexDirective} from "ng-zorro-antd/flex";
 import {NzFormControlComponent, NzFormDirective, NzFormItemComponent, NzFormLabelComponent} from "ng-zorro-antd/form";
 import {NzInputDirective} from "ng-zorro-antd/input";
-import {GetDelivererDto, GetPurchaseProductDto} from "../../services/api";
+import {GetPurchaseProductDto} from "../../services/api";
 
 @Component({
     selector: 'app-quantity-form',

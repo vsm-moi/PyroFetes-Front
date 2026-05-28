@@ -52,7 +52,7 @@ export class Stock implements OnInit {
             const suppliers = await firstValueFrom(this.suppliersService.getAllSuppliersEndpoint());
             this.suppliers.set(suppliers);
         } catch {
-            this.notificationService.error('Erreur', 'Erreur de communication avec l\'API');
+            this.notificationService.error('Erreur', 'Impossible de charger les fournisseurs');
         }
     }
 

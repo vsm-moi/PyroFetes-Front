@@ -46,7 +46,7 @@ export class DelivereryNoteForm implements OnInit {
         try {
             const deliverers = await firstValueFrom(this.deliverersService.getAllDelivererEndpoint());
             this.deliverers.set(deliverers);
-        } catch (e) {
+        } catch {
             this.notificationService.error('Erreur', 'Impossible de récupérer les transporteurs');
         }
     }

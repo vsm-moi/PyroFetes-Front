@@ -56,11 +56,8 @@ export class PurchaseOrderTable implements OnInit {
         try {
             const purchaseOrders = await firstValueFrom(this.purchaseOrdersService.getAllPurchaseOrderEndpoint())
             this.purchaseOrders.set(purchaseOrders);
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur de communication avec l\'API'
-            )
+        } catch {
+            this.notificationService.error('Erreur', 'Erreur lors du chargement des bons de commande')
         }
         this.purchaseOrdersLoading.set(false)
     }
@@ -69,15 +66,9 @@ export class PurchaseOrderTable implements OnInit {
         this.purchaseOrdersLoading.set(true)
         try {
             await firstValueFrom(this.purchaseOrdersService.deletePurchaseOrderEndpoint(purchaseOrderId))
-            this.notificationService.success(
-                'Success',
-                'Suppression effectuée'
-            )
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Impossible de supprimer la ligne'
-            )
+            this.notificationService.success('Success', 'Suppression effectuée')
+        } catch {
+            this.notificationService.error('Erreur', 'Impossible de supprimer la ligne')
         }
         this.purchaseOrdersLoading.set(false)
         await this.fetchPurchaseOrder();
@@ -90,11 +81,8 @@ export class PurchaseOrderTable implements OnInit {
                 this.purchaseOrdersService.getPurchaseOrderPdfEndpoint(purchaseOrderId, "response")
             );
             this.fileService.downloadBlob(pdf)
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Impossible de générer un PDF'
-            );
+        } catch {
+            this.notificationService.error('Erreur', 'Impossible de générer un PDF');
         }
         this.purchaseOrdersLoading.set(false)
     }
@@ -138,10 +126,7 @@ export class PurchaseOrderTable implements OnInit {
 
     async edit(id: number, updatePurchaseOrderComponent: PurchaseOrderForm) {
         if (updatePurchaseOrderComponent.purchaseOrderForm.invalid) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur d\'écriture dans le formulaire'
-            )
+            this.notificationService.error('Erreur', 'Formulaire invalide')
             return;
         }
 
@@ -150,7 +135,7 @@ export class PurchaseOrderTable implements OnInit {
             await firstValueFrom(this.purchaseOrdersService.patchPurchaseOrderPurchaseConditionsEndpoint(id, purchaseOrders))
 
             this.notificationService.success('Success', 'Bon de commande modifié')
-        } catch (e) {
+        } catch {
             this.notificationService.error('Erreur', 'Erreur lors de la modification')
         }
     }
@@ -159,15 +144,9 @@ export class PurchaseOrderTable implements OnInit {
         this.purchaseOrdersLoading.set(true)
         try {
             await firstValueFrom(this.purchaseOrdersService.deleteProductFromPurchaseOrderEndpoint(productId, purchaseOrderId))
-            this.notificationService.success(
-                'Success',
-                'Suppression effectuée'
-            )
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Impossible de supprimer la ligne'
-            )
+            this.notificationService.success('Success', 'Suppression effectuée')
+        } catch {
+            this.notificationService.error('Erreur', 'Impossible de supprimer la ligne')
         }
         this.purchaseOrdersLoading.set(false)
         await this.fetchPurchaseOrder();
@@ -175,10 +154,7 @@ export class PurchaseOrderTable implements OnInit {
 
     async editQuantity(productId: number, purchaseOrderId: number, updateQuantityComponent: QuantityForm) {
         if (updateQuantityComponent.quantityForm.invalid) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur d\'écriture dans le formulaire'
-            )
+            this.notificationService.error('Erreur', 'Erreur d\'écriture dans le formulaire')
             return;
         }
 
@@ -209,7 +185,7 @@ export class PurchaseOrderTable implements OnInit {
 
         await this.edit(id, updatePurchaseOrderComponent);
         updatePurchaseOrderComponent.purchaseOrderForm.reset();
-        modal.isVisible = false;
+        this.onModalCancel(modal);
         await this.fetchPurchaseOrder();
     }
 
@@ -229,7 +205,7 @@ export class PurchaseOrderTable implements OnInit {
 
         await this.editQuantity(productId, purchaseOrderId, updateQuantityComponent);
         updateQuantityComponent.quantityForm.reset();
-        modal.isVisible = false;
+        this.onModalCancel(modal);
         await this.fetchPurchaseOrder();
     }
 }

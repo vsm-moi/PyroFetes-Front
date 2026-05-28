@@ -4,11 +4,11 @@ export const routes: Routes = [
     {
         path: '',
         pathMatch: 'full',
-        redirectTo: '/welcome'
+        redirectTo: '/dashboard'
     },
     {
-        path: 'welcome',
-        loadComponent: () => import('./pages/welcome/welcome').then(x => x.Welcome)
+        path: 'dashboard',
+        loadComponent: () => import('./pages/dashboard/dashboard').then(x => x.Dashboard)
     },
     {
         path: 'stock',

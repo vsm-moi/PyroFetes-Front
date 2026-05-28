@@ -23,9 +23,10 @@ import {firstValueFrom} from "rxjs";
 export class UserTable implements OnInit {
     private usersService = inject(UsersService);
     private notificationService = inject(NzNotificationService)
+
     users = signal<GetUserDto[]>([]);
     usersLoading = signal<boolean>(false);
-    updateUser = viewChild.required<ProfilForm>('profilForm');
+
     modal = viewChild.required<ModalNav>('modalNav');
 
     async ngOnInit() {
@@ -38,11 +39,8 @@ export class UserTable implements OnInit {
         try {
             const users = await firstValueFrom(this.usersService.getAllUsersEndpoint())
             this.users.set(users);
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur de communication avec l\'API'
-            )
+        } catch {
+            this.notificationService.error('Erreur', 'Impossible de charger les utilisateurs')
         }
         this.usersLoading.set(false)
     }
@@ -50,25 +48,16 @@ export class UserTable implements OnInit {
     async delete(user: number) {
         try {
             await firstValueFrom(this.usersService.deleteUserEndpoint(user))
-            this.notificationService.success(
-                'Success',
-                'Suppression effectuée'
-            )
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Impossible de supprimer la ligne'
-            )
+            this.notificationService.success('Success', 'Suppression effectuée')
+        } catch {
+            this.notificationService.error('Erreur', 'Impossible de supprimer la ligne')
         }
         await this.fetchUsers();
     }
 
     async edit(id: number, updateUserComponent: ProfilForm) {
         if (updateUserComponent.profilForm.invalid) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur d\'écriture dans le formulaire'
-            )
+            this.notificationService.error('Erreur', 'Formulaire invalide')
             return;
         }
 
@@ -76,15 +65,9 @@ export class UserTable implements OnInit {
             const users = updateUserComponent.profilForm.getRawValue();
             await firstValueFrom(this.usersService.updateUserEndpoint(id, users))
 
-            this.notificationService.success(
-                'Success',
-                'Utilisateur modifié'
-            )
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur lors de la modification'
-            )
+            this.notificationService.success('Success', 'Utilisateur modifié')
+        } catch {
+            this.notificationService.error('Erreur', 'Erreur lors de la modification')
         }
     }
 
@@ -100,15 +83,11 @@ export class UserTable implements OnInit {
 
         await this.edit(userId, updateUserComponent);
         updateUserComponent.profilForm.reset();
-        modal.isVisible = false;
+        this.onModalCancel(modal);
         await this.fetchUsers();
     }
 
     onModalCancel(modal: ModalNav) {
         modal.isVisible = false;
-    }
-
-    filterUser(input: string, option: any) {
-        return option.nzLabel.toLowerCase().includes(input.toLowerCase());
     }
 }

@@ -43,10 +43,7 @@ export class DeliveryValidator implements OnInit {
             const wareHouses = await firstValueFrom(this.warehousesService.getAllWarehouseEndpoint());
             this.wareHouses.set(wareHouses);
         } catch {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur de communication avec l\'API'
-            )
+            this.notificationService.error('Erreur', 'Erreur lors du chargement des quantitées')
         }
     }
 
@@ -55,10 +52,7 @@ export class DeliveryValidator implements OnInit {
             const deliveries = await firstValueFrom(this.deliveryNotesService.getAllDeliveryNotesNotArrivedEndpoint());
             this.deliveryNotes.set(deliveries);
         } catch {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur de communication avec l\'API'
-            )
+            this.notificationService.error('Erreur', 'Erreur lors du chargement des bon de livraison')
         }
     }
 
@@ -76,11 +70,8 @@ export class DeliveryValidator implements OnInit {
                 realDeliveryDate: format(new Date(), 'yyyy-MM-dd')
             };
             await firstValueFrom(this.deliveryNotesService.patchRealDeliveryDateEndpoint(id, PatchRealDate));
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur de communication avec l\'API',
-            )
+        } catch {
+            this.notificationService.error('Erreur', 'Impossible d\'actualiser la date')
         }
     }
 
@@ -98,18 +89,12 @@ export class DeliveryValidator implements OnInit {
                 ));
             }
 
-            this.notificationService.success(
-                'Succès',
-                'Les produits sont bien ajoutés au stock'
-            )
+            this.notificationService.success('Succès', 'Les produits sont bien ajoutés au stock')
 
             modal.isVisible = false;
             await this.fetchDeliveryNotes();
         } catch {
-            this.notificationService.error(
-                'Erreur',
-                'Vous devez choisir un entrepôt',
-            )
+            this.notificationService.error('Erreur', 'Vous devez choisir un entrepôt')
         }
     }
 

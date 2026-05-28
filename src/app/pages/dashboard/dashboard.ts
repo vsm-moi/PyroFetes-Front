@@ -7,16 +7,16 @@ import {firstValueFrom} from "rxjs";
 import {StockAlert} from "../../services/stock.alert";
 
 @Component({
-    selector: 'app-welcome',
+    selector: 'app-dashboard',
     imports: [
         InfoCard,
         DeliveryValidator,
     ],
-    templateUrl: './welcome.html',
-    styleUrl: './welcome.css'
+    templateUrl: './dashboard.html',
+    styleUrl: './dashboard.css'
 })
 
-export class Welcome {
+export class Dashboard {
     private productsService = inject(ProductsService);
     private deliverersService = inject(DeliverersService);
     private suppliersService = inject(SuppliersService);
@@ -32,8 +32,8 @@ export class Welcome {
         try {
             const deliverers = await firstValueFrom(this.deliverersService.getAllDelivererEndpoint());
             this.deliversCount.set(deliverers.length);
-        } catch (e) {
-            this.notificationsService.error('Error', 'Error while getting deliverers.');
+        } catch {
+            this.notificationsService.error('Erreur', 'Impossible de charger les transporteurs');
         }
     }
 
@@ -43,7 +43,7 @@ export class Welcome {
             this.suppliers.set(suppliers);
             this.suppliersCount.set(suppliers.length);
         } catch {
-            this.notificationsService.error('Error', 'Error while getting suppliers.');
+            this.notificationsService.error('Erreur', 'Impossible de charger les fournisseurs');
         }
     }
 
@@ -52,11 +52,8 @@ export class Welcome {
             const products = await firstValueFrom(this.productsService.getAllProductsUnderLimitEndpoint());
             this.productsUnderLimitCount.set(products.length);
             await this.stockAlertService.generatePurchaseOrder(products, this.suppliers());
-        } catch (e) {
-            this.notificationsService.error(
-                'Error',
-                'Error while getting products.',
-            )
+        } catch {
+            this.notificationsService.error('Error', 'Impossible de charger les produits.');
         }
     }
 

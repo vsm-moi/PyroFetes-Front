@@ -26,7 +26,7 @@ export class Deliverer {
     async onModalOk() {
         await this.addDeliverer()
         this.createDeliverer().delivererForm.reset();
-        this.modal().isVisible = false;
+        this.onModalCancel();
         await this.delivererTable().fetchDeliverers()
     }
 
@@ -36,24 +36,15 @@ export class Deliverer {
 
     async addDeliverer() {
         if (this.createDeliverer().delivererForm.invalid) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur d\'écriture dans le formulaire'
-            )
+            this.notificationService.error('Erreur', 'Formulaire invalide')
         }
         try {
             const deliverers = this.createDeliverer().delivererForm.getRawValue();
             await firstValueFrom(this.deliverersService.createDelivererEndpoint(deliverers))
 
-            this.notificationService.success(
-                'Success',
-                'Transporteur enregistré'
-            )
-        } catch (e) {
-            this.notificationService.error(
-                'Erreur',
-                'Erreur d\'enregistrement'
-            )
+            this.notificationService.success('Success', 'Transporteur enregistré')
+        } catch {
+            this.notificationService.error('Erreur', 'Erreur d\'enregistrement')
         }
     }
 }

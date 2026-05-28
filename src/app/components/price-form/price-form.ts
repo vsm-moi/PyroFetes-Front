@@ -4,7 +4,7 @@ import {NzColDirective} from "ng-zorro-antd/grid";
 import {NzFlexDirective} from "ng-zorro-antd/flex";
 import {NzFormControlComponent, NzFormDirective, NzFormItemComponent, NzFormLabelComponent} from "ng-zorro-antd/form";
 import {NzInputDirective} from "ng-zorro-antd/input";
-import {GetPriceDto, GetSupplierDto} from "../../services/api";
+import {GetPriceDto} from "../../services/api";
 
 @Component({
     selector: 'app-price-form',

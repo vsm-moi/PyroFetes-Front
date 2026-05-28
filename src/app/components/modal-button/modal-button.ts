@@ -1,4 +1,4 @@
-import {Component, input, Input, output} from '@angular/core';
+import {Component, input, output} from '@angular/core';
 import {NzModalComponent} from "ng-zorro-antd/modal";
 import {NzButtonComponent} from "ng-zorro-antd/button";
 
