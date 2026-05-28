@@ -1,15 +1,9 @@
-<div class="ml-110 cursor-pointer">
-    <app-modal-nav nameIcon="edit" name="Modification du profil">
-        <app-profil-form [user]=""></app-profil-form>
-    </app-modal-nav>
-</div>
-
 <div class="mx-auto flex items-center justify-center w-30 h-30 rounded-full bg-blue-900 text-white text-6xl fontProfil">
-    {{ getInitial(data.name) }}
+    {{ getInitial(user().name) }}
 </div>
 
 <div class="mt-6">
-    <p class="text-3xl festive2 mx-auto flex items-center justify-center">{{ data.name }}</p>
-    <p class="text-xl festive2 mt-0 flex items-center justify-center">{{ data.email }}</p>
-    <p class="text-xl festive2 mt-0 flex items-center justify-center">{{ data.fonction }}</p>
+    <p class="text-3xl festive2 mx-auto flex items-center justify-center">{{ user().name }}</p>
+    <p class="text-xl festive2 mt-0 flex items-center justify-center">{{ user().email }}</p>
+    <p class="text-xl festive2 mt-0 flex items-center justify-center">{{ user().fonction }}</p>
 </div>
