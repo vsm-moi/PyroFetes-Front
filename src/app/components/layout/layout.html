@@ -60,10 +60,12 @@
                     </ul>
                 </li>
                 <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                    <a routerLink="/user">
-                        <nz-icon nzType="user"></nz-icon>
-                        <span>Utilisateur</span>
-                    </a>
+                    @if (authService.hasRole(['ADMIN'])) {
+                        <a routerLink="/user">
+                            <nz-icon nzType="user"></nz-icon>
+                            <span>Utilisateur</span>
+                        </a>
+                    }
                 </li>
             </ul>
 

@@ -29,7 +29,7 @@ import {AuthService} from "../../services/auth.service";
     styleUrl: './layout.css',
 })
 export class Layout {
-    private authService = inject(AuthService);
+    protected authService = inject(AuthService);
     private router = inject(Router);
 
     async disconnect() {
