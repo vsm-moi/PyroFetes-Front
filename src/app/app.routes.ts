@@ -1,4 +1,6 @@
 import {Routes} from '@angular/router';
+import {authGuard} from "./guards/auth.guard";
+import {roleGuard} from "./guards/role.guard";
 
 export const routes: Routes = [
     {
@@ -22,35 +24,44 @@ export const routes: Routes = [
             },
             {
                 path: 'dashboard',
-                loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.Dashboard)
+                loadComponent: () => import('./pages/dashboard/dashboard').then(m => m.Dashboard),
+                canActivate: [authGuard]
             },
             {
                 path: 'stock',
-                loadComponent: () => import('./pages/stock/stock').then(m => m.Stock)
+                loadComponent: () => import('./pages/stock/stock').then(m => m.Stock),
+                canActivate: [authGuard]
             },
             {
                 path: 'supplier',
-                loadComponent: () => import('./pages/supplier/supplier').then(m => m.Supplier)
+                loadComponent: () => import('./pages/supplier/supplier').then(m => m.Supplier),
+                canActivate: [authGuard]
             },
             {
                 path: 'deliverer',
-                loadComponent: () => import('./pages/deliverer/deliverer').then(m => m.Deliverer)
+                loadComponent: () => import('./pages/deliverer/deliverer').then(m => m.Deliverer),
+                canActivate: [authGuard]
             },
             {
                 path: 'quotation',
-                loadComponent: () => import('./pages/quotation/quotation').then(m => m.Quotation)
+                loadComponent: () => import('./pages/quotation/quotation').then(m => m.Quotation),
+                canActivate: [authGuard]
             },
             {
                 path: 'purchase-order',
-                loadComponent: () => import('./pages/purchase-order/purchase-order').then(m => m.PurchaseOrder)
+                loadComponent: () => import('./pages/purchase-order/purchase-order').then(m => m.PurchaseOrder),
+                canActivate: [authGuard]
             },
             {
                 path: 'delivery-note',
-                loadComponent: () => import('./pages/delivery-note/delivery-note').then(m => m.DeliveryNote)
+                loadComponent: () => import('./pages/delivery-note/delivery-note').then(m => m.DeliveryNote),
+                canActivate: [authGuard]
             },
             {
                 path: 'user',
-                loadComponent: () => import('./pages/user/user').then(m => m.User)
+                loadComponent: () => import('./pages/user/user').then(m => m.User),
+                canActivate: [authGuard, roleGuard],
+                data: {roles: ['Admin']},
             },
             {
                 path: '**',

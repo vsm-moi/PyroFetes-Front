@@ -34,4 +34,36 @@ export class AuthService {
         localStorage.removeItem('jwt');
     }
 
+    decodeToken(): { sub?: string; role?: string; exp?: number } | null {
+        const token = this.getToken();
+        if (!token) return null;
+
+        try {
+            const payload = token.split('.')[1];
+            return JSON.parse(atob(payload));
+        } catch {
+            return null;
+        }
+    }
+
+    isLoggedIn(): boolean {
+        const token = this.getToken();
+        if (!token) return false;
+
+        const decoded = this.decodeToken();
+        if (!decoded?.exp) return true;
+
+        return decoded.exp * 1000 > Date.now();
+    }
+
+    getRole(): string | null {
+        return this.decodeToken()?.role ?? null;
+    }
+
+    hasRole(requiredRoles: string[]): boolean {
+        const role = this.getRole();
+        if (!role) return false;
+        return requiredRoles.includes(role);
+    }
+
 }
