@@ -34,6 +34,8 @@ export class DelivereryNoteTable implements OnInit {
 
     modal = viewChild.required<ModalNav>('modalNav');
 
+    date = new Date().toISOString().split('T')[0]; // yyyy-mm-dd
+
     async ngOnInit() {
         await this.fetchDeliveryNotes();
     }
