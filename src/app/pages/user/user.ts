@@ -45,7 +45,7 @@ export class User {
 
             this.notificationService.success('Success', 'Utilisateur crée')
         } catch {
-            this.notificationService.error('Erreur', 'Erreur d\'enregistrement')
+            this.notificationService.error('Erreur', 'Email ou mot de passe invalide')
         }
     }
 }
