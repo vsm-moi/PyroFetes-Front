@@ -1,0 +1,12 @@
+<form nz-form nzLayout="horizontal" [formGroup]="stockForm">
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="15" nzRequired>
+            Quantité minimale du produit
+        </nz-form-label>
+
+        <nz-form-control nzSpan="4" nzErrorTip="Requis">
+            <input nz-input type="number" placeholder="0" formControlName="minimalQuantity">
+        </nz-form-control>
+    </nz-form-item>
+</form>

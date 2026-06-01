@@ -1,1 +1,15 @@
-<p>deliverer works!</p>
+<div class="flex mt-2">
+    <app-modal-button #modalButton
+                      type="primary"
+                      name="Ajouter un transporteur"
+                      (ok)="onModalOk()"
+                      (cancel)="onModalCancel()"
+                      size="35%">
+
+        <app-deliverer-form #delivererForm></app-deliverer-form>
+    </app-modal-button>
+</div>
+
+<div class="mt-4">
+    <app-deliverer-table #delivererTable></app-deliverer-table>
+</div>

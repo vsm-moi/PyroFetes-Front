@@ -1,0 +1,85 @@
+/* Conteneur principal centré */
+.livraisons-container {
+    max-width: 650px;
+    margin: 40px 0 0 80px;
+    padding: 25px;
+    background: #f9fafb;
+    border-radius: 16px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06),
+    0 8px 20px rgba(0, 0, 0, 0.08),
+    0 16px 40px rgba(0, 0, 0, 0.06);
+}
+
+
+/* Barre de recherche */
+.search-input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 8px rgba(59, 130, 246, 0.2);
+    outline: none;
+}
+
+.livraisons-list {
+    width: 100%;
+    max-height: 500px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.livraisons-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.livraisons-list::-webkit-scrollbar-thumb {
+    background: #9ca3af;
+    border-radius: 4px;
+}
+
+.livraisons-list::-webkit-scrollbar-track {
+    background: #f3f4f6;
+}
+
+.livraison-card {
+    background: #ffffff;
+    padding: 20px 22px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 18px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.livraison-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.livraison-info h3 {
+    font-size: 17px;
+    margin: 0 0 4px;
+    color: #111827;
+}
+
+.livraison-info p {
+    margin: 0;
+    font-size: 14px;
+    color: #6b7280;
+}

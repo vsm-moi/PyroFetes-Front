@@ -1,0 +1,45 @@
+<form nz-form nzLayout="horizontal" [formGroup]="deliveryNoteForm">
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9" nzRequired>
+            Transporteur
+        </nz-form-label>
+
+        <nz-form-control nzSpan="9" nzErrorTip="Ce champ est requis">
+            <nz-select formControlName="delivererId" nzPlaceHolder="Choisir un transporteur" nzShowSearch>
+                @for (deliverer of deliverers(); track deliverer.id) {
+                    <nz-option [nzValue]="deliverer.id" [nzLabel]="deliverer.transporter"></nz-option>
+                }
+            </nz-select>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9" nzRequired>
+            Date d'expédition
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
+            <nz-date-picker formControlName="expeditionDate"></nz-date-picker>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Date de livraison estimée
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <nz-date-picker formControlName="estimatedDate"></nz-date-picker>
+        </nz-form-control>
+    </nz-form-item>
+
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9">
+            Date de livraison réelle
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12">
+            <nz-date-picker formControlName="realDeliveryDate"></nz-date-picker>
+        </nz-form-control>
+    </nz-form-item>
+</form>

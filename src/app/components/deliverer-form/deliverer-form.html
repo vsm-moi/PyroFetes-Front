@@ -1,0 +1,11 @@
+<form nz-form nzLayout="horizontal" [formGroup]="delivererForm">
+    <nz-form-item nz-flex>
+        <nz-form-label nzSpan="9" nzRequired>
+            Transporteur
+        </nz-form-label>
+
+        <nz-form-control nzSpan="12" nzErrorTip="Ce champ est requis">
+            <input nz-input placeholder="Transporteur" formControlName="transporter">
+        </nz-form-control>
+    </nz-form-item>
+</form>

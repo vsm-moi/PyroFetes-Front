@@ -1,1 +1,15 @@
-<p>supplier works!</p>
+<div class="flex mt-2">
+    <app-modal-button #modalButton
+                      type="primary"
+                      name="Ajouter un fournisseur"
+                      (ok)="onModalOk()"
+                      (cancel)="onModalCancel()"
+                      size="35%">
+
+        <app-supplier-form #supplierForm></app-supplier-form>
+    </app-modal-button>
+</div>
+
+<div class="mt-4">
+    <app-supplier-table #supplierTable></app-supplier-table>
+</div>

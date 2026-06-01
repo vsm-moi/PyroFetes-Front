@@ -1,0 +1,58 @@
+<div class="livraisons-container">
+    <input type="text" placeholder="Rechercher une livraison" class="search-input"
+           (input)="search.set($any($event.target).value)"/>
+
+    <div class="livraisons-list">
+        @for (deliveryItem of filteredDeliveries(); track deliveryItem.id) {
+            <div class="livraison-card">
+                <div class="livraison-info">
+                    <h3>{{ deliveryItem.delivererTransporter }}</h3>
+                    <p class="mr-5">Date d'expédition: {{ deliveryItem.expeditionDate }}</p>
+                    <p>Quantité livrée : {{ deliveryItem.products.length }}</p>
+                </div>
+
+                <app-modal-nav #modal name="Valider la livraison" nameIcon="check"
+                               (click)="check(deliveryItem.id)"
+                               (ok)="validate(deliveryItem.id, selectedWarehouseId!, modal)"
+                               (cancel)="reject(modal)">
+
+                    <div class="mb-4 flex justify-center">
+                        <nz-select
+                                [(ngModel)]="selectedWarehouseId"
+                                nzPlaceHolder="Sélectionner un entrepôt"
+                                required
+                                class="w-64">
+
+                            @for (wareHouse of wareHouses(); track wareHouse.id) {
+                                <nz-option [nzValue]="wareHouse.id" [nzLabel]="wareHouse.name"/>
+                            }
+                        </nz-select>
+                    </div>
+
+
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        <nz-table [nzData]="filteredDeliveries()"
+                                  [nzFrontPagination]="false">
+                            <thead>
+                            <tr class="text-center">
+                                <th>Réference</th>
+                                <th>Nom</th>
+                                <th>Quantité</th>
+                            </tr>
+                            </thead>
+                            <tbody class="text-center">
+                                @for (product of deliveryItem.products; track product.productId) {
+                                    <tr>
+                                        <td>{{ product.productReference }}</td>
+                                        <td>{{ product.productName }}</td>
+                                        <td>{{ product.quantity }}</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </nz-table>
+                    </div>
+                </app-modal-nav>
+            </div>
+        }
+    </div>
+</div>

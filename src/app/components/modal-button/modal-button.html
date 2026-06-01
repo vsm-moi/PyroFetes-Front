@@ -1,0 +1,17 @@
+<button nz-button [nzType]="type()" (click)="showModal()">{{ name() }}</button>
+
+<ng-template #modalContent>
+    <ng-content></ng-content>
+</ng-template>
+
+<nz-modal
+        [(nzVisible)]="isVisible"
+        [nzTitle]="name()"
+        (nzOnCancel)="handleCancel()"
+        (nzOnOk)="handleOk()"
+        [nzOkLoading]="isOkLoading"
+        [nzContent]="modalContent"
+        [nzWidth]="size()"
+>
+</nz-modal>
+
