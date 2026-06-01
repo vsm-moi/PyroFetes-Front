@@ -38,9 +38,11 @@
                         <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
                                  (click)="openEditModal(deliveryNote)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="delete" nzTheme="outline" (click)="delete(deliveryNote.id)"
-                                 class="cursor-pointer text-red-700"/>
-                        <nz-divider nzType="vertical"></nz-divider>
+                        @if (admin()){
+                            <nz-icon nzType="delete" nzTheme="outline" (click)="delete(deliveryNote.id)"
+                                     class="cursor-pointer text-red-700"/>
+                            <nz-divider nzType="vertical"></nz-divider>
+                        }
                         <nz-icon nzType="export" nzTheme="outline" (click)="export(deliveryNote.id)"
                                  class="cursor-pointer text-green-700"/>
                     </div>

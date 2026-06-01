@@ -8,6 +8,7 @@ import {firstValueFrom} from "rxjs";
 import {GetSettingDto, SettingsService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import imageCompression from "browser-image-compression";
+import {AuthService} from "../../services/auth.service";
 
 @Component({
     selector: 'app-setting-form',
@@ -27,8 +28,10 @@ import imageCompression from "browser-image-compression";
 export class SettingForm implements OnInit {
     private settingsService = inject(SettingsService);
     private notificationService = inject(NzNotificationService);
+    private authService = inject(AuthService);
 
     settings = signal<GetSettingDto>({});
+    admin = signal<boolean>(false);
 
     setting: SettingInfo = {
         logo: 'https://www.pyro-fetes.com/wp-content/themes/pcptheme/img/logo-pyro-fetes-OR-top.png',
@@ -42,6 +45,7 @@ export class SettingForm implements OnInit {
 
     async ngOnInit() {
         await this.fetchSettings();
+        this.admin.set(this.authService.isAdmin());
     }
 
     async fetchSettings() {

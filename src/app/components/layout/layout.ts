@@ -1,4 +1,4 @@
-import {Component, inject} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {ModalNav} from "../modal-nav/modal-nav";
 import {NzContentComponent, NzHeaderComponent, NzLayoutComponent} from "ng-zorro-antd/layout";
 import {NzIconDirective} from "ng-zorro-antd/icon";
@@ -28,9 +28,15 @@ import {AuthService} from "../../services/auth.service";
     templateUrl: './layout.html',
     styleUrl: './layout.css',
 })
-export class Layout {
-    protected authService = inject(AuthService);
+export class Layout implements OnInit {
+    private authService = inject(AuthService);
     private router = inject(Router);
+
+    admin = signal<boolean>(false);
+
+    ngOnInit() {
+        this.admin.set(this.authService.isAdmin());
+    }
 
     async disconnect() {
         this.authService.logout();

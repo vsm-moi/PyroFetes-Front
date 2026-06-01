@@ -46,9 +46,11 @@
                     <div style="justify-content: center; display: flex">
                         <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
                                  (click)="openEditModal(product)"></nz-icon>
-                        <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="delete" nzTheme="outline" (click)="delete(product.id)"
-                                 class="text-red-600 cursor-pointer"></nz-icon>
+                        @if (admin()) {
+                            <nz-divider nzType="vertical"></nz-divider>
+                            <nz-icon nzType="delete" nzTheme="outline" (click)="delete(product.id)"
+                                     class="text-red-600 cursor-pointer"></nz-icon>
+                        }
                     </div>
                 </td>
             </tr>

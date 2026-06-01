@@ -9,6 +9,7 @@ import {GetProductDto, ProductsService, WarehouseproductsService} from "../../se
 import {NzNotificationService} from "ng-zorro-antd/notification";
 import {first, firstValueFrom} from "rxjs";
 import {NzCheckboxComponent} from "ng-zorro-antd/checkbox";
+import {AuthService} from "../../services/auth.service";
 
 interface ProductWithQuantity extends GetProductDto {
     totalQuantity?: number;
@@ -34,9 +35,11 @@ export class StockTable implements OnInit {
     private productsService = inject(ProductsService);
     private wareHousseProductsService = inject(WarehouseproductsService)
     private notificationService = inject(NzNotificationService)
+    private authService = inject(AuthService);
 
     products = signal<ProductWithQuantity[]>([]);
     productsLoading = signal<boolean>(false);
+    admin = signal<boolean>(false);
 
     modal = viewChild.required<ModalNav>('modalNav');
 
@@ -50,6 +53,7 @@ export class StockTable implements OnInit {
 
     async ngOnInit() {
         await this.fetchProducts();
+        this.admin.set(this.authService.isAdmin());
     }
 
     async fetchProducts() {

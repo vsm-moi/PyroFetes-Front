@@ -60,9 +60,11 @@
                         <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
                                  (click)="openEditModal(quotation)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="delete" nzTheme="outline" class="cursor-pointer text-red-700"
-                                 (click)="delete(quotation.id)"/>
-                        <nz-divider nzType="vertical"></nz-divider>
+                        @if (admin()) {
+                            <nz-icon nzType="delete" nzTheme="outline" class="cursor-pointer text-red-700"
+                                     (click)="delete(quotation.id)"/>
+                            <nz-divider nzType="vertical"></nz-divider>
+                        }
                         <nz-icon nzType="export" (click)="export(quotation.id)" nzTheme="outline"
                                  class="cursor-pointer text-green-700"/>
                     </div>

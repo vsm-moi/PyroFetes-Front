@@ -10,15 +10,23 @@
             }
         </div>
 
-        <div class="row-right">
-            <nz-form-item>
-                <nz-form-label nzSpan="9">Logo</nz-form-label>
-                <nz-form-control nzErrorTip="Ce champ est requis">
-                    <input #fileInputLogo nz-input type="file" placeholder="Déposer"
-                           (change)="onFileChange('logo', fileInputLogo.files)">
-                </nz-form-control>
-            </nz-form-item>
-        </div>
+        @if (admin()){
+            <div class="row-right">
+                <nz-form-item>
+                    <nz-form-label nzSpan="9">Logo</nz-form-label>
+                    <nz-form-control nzErrorTip="Ce champ est requis">
+                        <input #fileInputLogo nz-input type="file" placeholder="Déposer"
+                               (change)="onFileChange('logo', fileInputLogo.files)">
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+        } @else {
+            <div class="row-right">
+                <nz-form-item>
+                    <p class="text-red-600">Vous ne pouvez pas modifier le logo</p>
+                </nz-form-item>
+            </div>
+        }
     </div>
 
     <!-- Signature -->
@@ -31,14 +39,22 @@
             }
         </div>
 
-        <div class="row-right">
-            <nz-form-item>
-                <nz-form-label nzSpan="9">Signature</nz-form-label>
-                <nz-form-control nzErrorTip="Ce champ est requis">
-                    <input #fileInputSignature nz-input type="file" placeholder="Déposer"
-                           (change)="onFileChange('electronicSignature', fileInputSignature.files)">
-                </nz-form-control>
-            </nz-form-item>
-        </div>
+        @if (admin()) {
+            <div class="row-right">
+                <nz-form-item>
+                    <nz-form-label nzSpan="9">Signature</nz-form-label>
+                    <nz-form-control nzErrorTip="Ce champ est requis">
+                        <input #fileInputSignature nz-input type="file" placeholder="Déposer"
+                               (change)="onFileChange('electronicSignature', fileInputSignature.files)">
+                    </nz-form-control>
+                </nz-form-item>
+            </div>
+        } @else {
+            <div class="row-right">
+                <nz-form-item>
+                    <p class="text-red-600">Vous ne pouvez pas modifier la signature</p>
+                </nz-form-item>
+            </div>
+        }
     </div>
 </form>

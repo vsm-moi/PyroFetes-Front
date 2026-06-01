@@ -59,14 +59,14 @@
                         </li>
                     </ul>
                 </li>
-                <li nz-menu-item routerLinkActive="ant-menu-item-selected">
-                    @if (authService.hasRole(['ADMIN'])) {
+                @if (admin()) {
+                    <li nz-menu-item routerLinkActive="ant-menu-item-selected">
                         <a routerLink="/user">
                             <nz-icon nzType="user"></nz-icon>
                             <span>Utilisateur</span>
                         </a>
-                    }
-                </li>
+                    </li>
+                }
             </ul>
 
             <!-- ICONES À DROITE -->

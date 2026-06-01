@@ -60,9 +60,11 @@
                         <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
                                  (click)="openEditModal(purchaseOrder)"></nz-icon>
                         <nz-divider nzType="vertical"></nz-divider>
-                        <nz-icon nzType="delete" nzTheme="outline" (click)="delete(purchaseOrder.id)"
-                                 class="cursor-pointer text-red-700"/>
-                        <nz-divider nzType="vertical"></nz-divider>
+                        @if (admin()) {
+                            <nz-icon nzType="delete" nzTheme="outline" (click)="delete(purchaseOrder.id)"
+                                     class="cursor-pointer text-red-700"/>
+                            <nz-divider nzType="vertical"></nz-divider>
+                        }
                         <nz-icon nzType="export" nzTheme="outline" (click)="export(purchaseOrder.id)"
                                  class="cursor-pointer text-green-700"/>
                         <nz-divider nzType="vertical"></nz-divider>

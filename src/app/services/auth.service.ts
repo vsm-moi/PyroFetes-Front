@@ -2,6 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {firstValueFrom} from 'rxjs';
 import {NzNotificationService} from 'ng-zorro-antd/notification';
 import {UsersService} from "./api";
+import  {  jwtDecode  }  from  "jwt-decode" ;
 
 @Injectable({
     providedIn: 'root',
@@ -10,12 +11,15 @@ export class AuthService {
     private usersService = inject(UsersService);
     private notificationService = inject(NzNotificationService);
 
+    private isAuthenticated: boolean = false;
+
     async connectUser(name: string, password: string) {
         try {
             const loginDto = {name, password};
             const res = await firstValueFrom(this.usersService.connectUserEndpoint(loginDto));
             localStorage.setItem('jwt', res.token);
-            return true;
+            this.isAuthenticated = true;
+            return this.isAuthenticated;
         } catch {
             this.notificationService.error('Erreur', 'Identifiant invalide');
             return false;
@@ -31,39 +35,20 @@ export class AuthService {
     }
 
     logout() {
+        this.isAuthenticated = false;
         localStorage.removeItem('jwt');
     }
 
-    decodeToken(): { sub?: string; role?: string; exp?: number } | null {
-        const token = this.getToken();
-        if (!token) return null;
-
-        try {
-            const payload = token.split('.')[1];
-            return JSON.parse(atob(payload));
-        } catch {
-            return null;
-        }
+    userAuthenticated() {
+        return this.isAuthenticated
     }
 
-    isLoggedIn(): boolean {
-        const token = this.getToken();
-        if (!token) return false;
-
-        const decoded = this.decodeToken();
-        if (!decoded?.exp) return true;
-
-        return decoded.exp * 1000 > Date.now();
+    getRole() {
+        const jwtDecoded = jwtDecode(this.getToken());
+        return jwtDecoded['role'];
     }
 
-    getRole(): string | null {
-        return this.decodeToken()?.role ?? null;
+    isAdmin(){
+        return this.getRole() === 'Admin';
     }
-
-    hasRole(requiredRoles: string[]): boolean {
-        const role = this.getRole();
-        if (!role) return false;
-        return requiredRoles.includes(role);
-    }
-
 }
