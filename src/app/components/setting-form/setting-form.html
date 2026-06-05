@@ -4,7 +4,7 @@
     <div class="row">
         <div class="row-left">
             @if (settings().logo) {
-                <img [src]="'data:image/jpeg;base64,' + settings().logo" alt=""/>
+                <img [src]="settings().logo" alt=""/>
             } @else {
                 <img [src]="setting.logo" alt="logo">
             }
@@ -33,7 +33,7 @@
     <div class="row">
         <div class="row-left">
             @if (settings().electronicSignature) {
-                <img [src]="'data:image/jpeg;base64,' + settings().electronicSignature" alt=""/>
+                <img [src]="settings().electronicSignature" alt=""/>
             } @else {
                 <img [src]="setting.electronicSignature" alt="logo">
             }
