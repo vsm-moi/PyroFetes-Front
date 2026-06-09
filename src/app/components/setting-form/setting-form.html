@@ -3,14 +3,10 @@
     <!-- Logo -->
     <div class="row">
         <div class="row-left">
-            @if (settings().logo) {
-                <img [src]="settings().logo" alt=""/>
-            } @else {
-                <img [src]="setting.logo" alt="logo">
-            }
+            <img [src]="settings().logo" alt=""/>
         </div>
 
-        @if (admin()){
+        @if (admin()) {
             <div class="row-right">
                 <nz-form-item>
                     <nz-form-label nzSpan="9">Logo</nz-form-label>
@@ -32,11 +28,7 @@
     <!-- Signature -->
     <div class="row">
         <div class="row-left">
-            @if (settings().electronicSignature) {
-                <img [src]="settings().electronicSignature" alt=""/>
-            } @else {
-                <img [src]="setting.electronicSignature" alt="logo">
-            }
+            <img [src]="settings().electronicSignature" alt=""/>
         </div>
 
         @if (admin()) {

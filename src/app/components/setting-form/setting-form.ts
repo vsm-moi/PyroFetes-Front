@@ -3,7 +3,6 @@ import {FormControl, FormGroup, FormsModule, ReactiveFormsModule} from "@angular
 import {NzColDirective} from "ng-zorro-antd/grid";
 import {NzFormControlComponent, NzFormDirective, NzFormItemComponent, NzFormLabelComponent} from "ng-zorro-antd/form";
 import {NzInputDirective} from "ng-zorro-antd/input";
-import {SettingInfo} from "../../interfaces/setting.interface";
 import {firstValueFrom} from "rxjs";
 import {GetSettingDto, SettingsService} from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
@@ -32,11 +31,6 @@ export class SettingForm implements OnInit {
 
     settings = signal<GetSettingDto>({});
     admin = signal<boolean>(false);
-
-    setting: SettingInfo = {
-        logo: 'https://www.pyro-fetes.com/wp-content/themes/pcptheme/img/logo-pyro-fetes-OR-top.png',
-        electronicSignature: 'https://www.pyro-fetes.com/wp-content/themes/pcptheme/img/logo-pyro-fetes-OR-top.png'
-    }
 
     settingForm: FormGroup = new FormGroup({
         logo: new FormControl<string>(null),
