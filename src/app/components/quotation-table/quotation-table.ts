@@ -7,7 +7,7 @@ import {NzIconDirective} from "ng-zorro-antd/icon";
 import {QuotationForm} from "../quotation-form/quotation-form";
 import {
     GetQuotationDto,
-    GetQuotationProductDto,
+    GetQuotationProductDto, InvoicesService,
     QuotationsService
 } from "../../services/api";
 import {NzNotificationService} from "ng-zorro-antd/notification";
@@ -33,6 +33,7 @@ import {AuthService} from "../../services/auth.service";
 
 export class QuotationTable implements OnInit {
     private quotationsService = inject(QuotationsService);
+    private invoicesService = inject(InvoicesService);
     private notificationService = inject(NzNotificationService);
     private fileService = inject(FileService);
     private authService = inject(AuthService);
@@ -164,5 +165,18 @@ export class QuotationTable implements OnInit {
         this.onModalCancel(modal);
         await this.fetchQuotations();
     }
+
+    async transfer(quotationId: number) {
+        this.quotationsLoading.set(true);
+        try {
+            await firstValueFrom(this.invoicesService.createInvoiceEndpoint(quotationId));
+            await this.fetchQuotations();
+                this.notificationService.success('Succès', 'Facture générée avec succès');
+        } catch {
+            this.notificationService.error('Erreur', 'Erreur lors de la génération');
+        }
+        this.quotationsLoading.set(false);
+    }
+
 }
 

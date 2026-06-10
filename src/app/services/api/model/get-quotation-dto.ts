@@ -8,12 +8,15 @@
  * Do not edit the class manually.
  */
 import { GetQuotationProductDto } from './get-quotation-product-dto';
+import { GetInvoiceDto } from './get-invoice-dto';
 
 
 export interface GetQuotationDto { 
     id?: number;
     message?: string | null;
     conditionsSale?: string | null;
+    totalInvoices?: number;
     products?: Array<GetQuotationProductDto> | null;
+    invoices?: Array<GetInvoiceDto> | null;
 }
 

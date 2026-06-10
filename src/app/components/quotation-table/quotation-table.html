@@ -9,6 +9,7 @@
         <th>Message</th>
         <th>Conditions de vente</th>
         <th>Produit</th>
+        <th>Facture</th>
         <th>Action</th>
     </tr>
     </thead>
@@ -56,6 +57,63 @@
                     </app-modal-button>
                 </td>
                 <td>
+                    @if (quotation.totalInvoices != 0) {
+                        <app-modal-button type="link" name="Voir les factures" size="45%">
+                            <div style="max-height: 400px; overflow-y: auto;">
+                                <nz-table>
+                                    <thead>
+                                    <tr class="text-center">
+                                        <th>Client</th>
+                                        <th>Message</th>
+                                        <th>Conditions de ventes</th>
+                                        <th>Nombre de produit</th>
+                                        <th>Produits</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="text-center">
+                                        @for (invoice of quotation.invoices; track invoice.id) {
+                                            <tr>
+                                                <td>{{ invoice.customerName }}</td>
+                                                <td>{{ invoice.quotationMessage }}</td>
+                                                <td>{{ invoice.quotationConditionsSale }}</td>
+                                                <td>{{ quotation.products.length }} produits</td>
+                                                <td>
+                                                    <app-modal-button type="link" name="Voir les produits" size="45%">
+                                                        <div style="max-height: 400px; overflow-y: auto;">
+                                                            <nz-table>
+                                                                <thead>
+                                                                <tr class="text-center">
+                                                                    <th>Réference</th>
+                                                                    <th>Nom</th>
+                                                                    <th>Prix</th>
+                                                                    <th>Quantité</th>
+                                                                </tr>
+                                                                </thead>
+                                                                <tbody class="text-center">
+                                                                    @for (product of quotation.products; track product.productId) {
+                                                                        <tr>
+                                                                            <td>{{ product.productReference }}</td>
+                                                                            <td>{{ product.productName }}</td>
+                                                                            <td>{{ product.productPrice }} €</td>
+                                                                            <td>{{ product.quantity }}</td>
+                                                                        </tr>
+                                                                    }
+                                                                </tbody>
+                                                            </nz-table>
+                                                        </div>
+                                                    </app-modal-button>
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </nz-table>
+                            </div>
+                        </app-modal-button>
+                    } @else {
+                        <p class="text-gray-400">Aucune facture n'a été générée</p>
+                    }
+                </td>
+                <td>
                     <div style="justify-content: center; display: flex">
                         <nz-icon nzType="edit" nzTheme="outline" class="cursor-pointer"
                                  (click)="openEditModal(quotation)"></nz-icon>
@@ -67,6 +125,9 @@
                         }
                         <nz-icon nzType="export" (click)="export(quotation.id)" nzTheme="outline"
                                  class="cursor-pointer text-green-700"/>
+                        <nz-divider nzType="vertical"></nz-divider>
+                        <nz-icon nzType="interaction" nzTheme="outline" (click)="transfer(quotation.id)"
+                                 class="cursor-pointer text-blue-700"/>
                     </div>
                 </td>
             </tr>

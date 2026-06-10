@@ -11,8 +11,8 @@
 
 export interface UpdateUserDto { 
     name?: string | null;
-    password?: string | null;
+    password: string;
     fonction?: string | null;
-    email?: string | null;
+    email: string;
 }
 

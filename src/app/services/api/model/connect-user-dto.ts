@@ -10,7 +10,7 @@
 
 
 export interface ConnectUserDto { 
-    name?: string | null;
-    password?: string | null;
+    name: string;
+    password: string;
 }
 
